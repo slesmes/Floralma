@@ -1,36 +1,46 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Floralma · Tienda online
 
-## Getting Started
-
-First, run the development server:
+Tienda de Café Floralma (Supía, Caldas). Next.js 16 (App Router) + TypeScript + Tailwind CSS 4 + Motion + GSAP/ScrollTrigger + Lenis + Zustand + React Hook Form + Zod.
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev     # http://localhost:3000
+npm run build && npm start
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Estructura (Atomic Design)
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```
+src/
+  app/                  Páginas (Home, /cafes, /cafes/[slug], /carrito, /checkout, /contacto, /legal/[slug])
+  components/
+    atoms/              Button, Typography, Logo, Price, Badge, Divider, Container, Icon, Input, JsonLd
+    molecules/          VariantSelector, QuantitySelector, ProductPrice, CartButton, NavigationItem,
+                        FormField, CartLineItem, CartSummary, AddToCartButton, Accordion, EmptyCart…
+    organisms/          Navbar, MobileMenu, HeroSection, ProductCard, ProductGrid, ProductDetails,
+                        CartDrawer, ShoppingCart, CheckoutForm, ContactForm, Footer, secciones de la home…
+    templates/          HomeTemplate, ProductListingTemplate, ProductDetailTemplate, CheckoutTemplate,
+                        CartTemplate, ContentTemplate
+    illustrations/      Flor del logo, rama botánica, sello de origen y empaque vectorial
+    providers/          Lenis + GSAP, MotionConfig, rehidratación del carrito
+  config/site.ts        Datos de marca, contacto, horarios, redes, flags de comercio
+  data/                 Catálogo (products.ts), contenido editorial (content.ts), legales (legal.ts)
+  hooks/                useCart, useProductSelection, useGsapContext, useDialogBehavior…
+  store/                Zustand: carrito persistido en localStorage + estado de UI
+  lib/payments/         Contrato PaymentGateway (sin pasarela conectada todavía)
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Pendiente por parte del negocio
 
-## Learn More
+| Qué | Dónde |
+| --- | --- |
+| Precios | `src/data/products.ts` → `PRICE_BY_SIZE` (125 g, 250 g, 500 g, 2,5 kg) |
+| Historia de la familia | `src/data/content.ts` → `storyContent` |
+| **Reconocimientos** (hoy con textos e imágenes de referencia) | `src/data/content.ts` → `recognitionsContent` (el primero es el destacado); fotos en `public/images/reconocimientos/`; luego `isPlaceholder: false` |
+| Tarifa de envío y municipios sin costo | `src/config/site.ts` → `commerce.shipping` (lista de municipios DANE en `src/data/colombia.ts`) |
+| Textos legales | `src/data/legal.ts` |
+| Dominio, correo, redes adicionales | `src/config/site.ts` |
+| Pasarela de pago (Wompi, Mercado Pago, PayU…) | Implementar `PaymentGateway` en `src/lib/payments/` |
+| Fotos en alta resolución | `public/images/` (las actuales vienen de Instagram, 640 px) |
 
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Mientras no haya pasarela, el checkout valida el formulario y ofrece enviar el pedido por WhatsApp; **no simula pagos**.

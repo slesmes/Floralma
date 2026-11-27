@@ -1,26 +1,177 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+/* ──────────────────────────────────────────────────────────────
+   FLORALMA · Design tokens
+   Paleta tomada de la identidad en Instagram (@floralma_cafe):
+   naranja de marca, tinta índigo de las ilustraciones botánicas
+   y el blanco/crema del empaque.
+   ────────────────────────────────────────────────────────────── */
+@theme {
+  /* Marca */
+  --color-naranja: #eb4d1d;
+  --color-naranja-hondo: #c4401a; /* texto/botones sobre claro (AA) */
+  --color-naranja-quemado: #9e3214;
+  --color-naranja-claro: #f6a98c;
+  --color-naranja-niebla: #fde9df;
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+  --color-tinta: #2b2a7a; /* índigo de las ilustraciones */
+  --color-tinta-noche: #1e1c55;
+  --color-tinta-claro: #b9b8e6;
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+  /* Neutros cálidos */
+  --color-crema: #fbf5ec;
+  --color-papel: #f4eadb;
+  --color-arena: #e7d8c2;
+  --color-cafe: #2a1a12; /* texto principal */
+  --color-cafe-suave: #6b5546;
+  --color-tueste: #1a0f0a; /* texto sobre naranja (AA) */
+
+  /* Tipografía */
+  --font-display: var(--font-playfair), "Playfair Display", Georgia, serif;
+  --font-sans: var(--font-dm-sans), "DM Sans", system-ui, sans-serif;
+
+  /* Escala editorial fluida */
+  --text-display: clamp(3.25rem, 1.6rem + 7.2vw, 9.5rem);
+  --text-display--line-height: 0.92;
+  --text-headline: clamp(2.4rem, 1.4rem + 4vw, 5.5rem);
+  --text-headline--line-height: 0.98;
+  --text-title: clamp(1.75rem, 1.2rem + 2vw, 3rem);
+  --text-title--line-height: 1.05;
+
+  /* Movimiento */
+  --ease-floral: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-petal: cubic-bezier(0.65, 0, 0.35, 1);
+
+  --animate-spin-slow: spin 28s linear infinite;
+  --animate-marquee: marquee 38s linear infinite;
+  --animate-float: float 7s ease-in-out infinite;
+
+  @keyframes marquee {
+    from { transform: translate3d(0, 0, 0); }
+    to { transform: translate3d(-50%, 0, 0); }
+  }
+  @keyframes float {
+    0%, 100% { transform: translate3d(0, 0, 0) rotate(var(--float-r, 0deg)); }
+    50% { transform: translate3d(0, -14px, 0) rotate(calc(var(--float-r, 0deg) + 1.5deg)); }
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-rendering: optimizeLegibility;
+    scroll-padding-top: 6rem;
+  }
+
+  body {
+    background: var(--color-crema);
+    color: var(--color-cafe);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  ::selection {
+    background: var(--color-naranja);
+    color: var(--color-crema);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-naranja-hondo);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+
+  [data-surface="naranja"] :focus-visible,
+  [data-surface="tinta"] :focus-visible {
+    outline-color: var(--color-crema);
+  }
+
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+}
+
+@layer utilities {
+  /* Lenis */
+  html.lenis,
+  html.lenis body { height: auto; }
+  .lenis.lenis-smooth { scroll-behavior: auto !important; }
+  .lenis.lenis-smooth [data-lenis-prevent] { overscroll-behavior: contain; }
+  .lenis.lenis-stopped { overflow: clip; }
+
+  /* Grano de papel sutil para superficies */
+  /* El elemento debe tener su propio posicionamiento (relative/fixed/absolute). */
+  .grain {
+    isolation: isolate;
+  }
+  .grain::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 1;
+    opacity: 0.07;
+    mix-blend-mode: multiply;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  .text-balance { text-wrap: balance; }
+  .text-pretty { text-wrap: pretty; }
+
+  /* Máscara para revelado de líneas */
+  .line-mask {
+    display: block;
+    overflow: hidden;
+    padding-bottom: 0.08em;
+    margin-bottom: -0.08em;
+  }
+
+  .scrollbar-none { scrollbar-width: none; }
+  .scrollbar-none::-webkit-scrollbar { display: none; }
+}
+
+/* ──────────────────────────────────────────────────────────────
+   Entrada del hero y la navbar en CSS puro: arranca en el primer
+   pintado (sin esperar a que cargue/hidrate JavaScript). Mismos
+   tiempos y curvas que la versión anterior con Motion.
+   ────────────────────────────────────────────────────────────── */
+@keyframes hero-fade-left { from { opacity: 0; transform: translateX(-20px); } }
+@keyframes hero-fade-down { from { opacity: 0; transform: translateY(-12px); } }
+@keyframes hero-fade-up { from { opacity: 0; transform: translateY(24px); } }
+@keyframes hero-fade { from { opacity: 0; } }
+@keyframes hero-line { from { transform: translateY(105%) rotate(3deg); } }
+@keyframes hero-halo { from { opacity: 0; transform: scale(0.6); } }
+@keyframes hero-seal { from { opacity: 0; transform: scale(0.5) rotate(-90deg); } }
+@keyframes hero-circle {
+  from { clip-path: circle(0% at 50% 50%); }
+  to { clip-path: circle(50% at 50% 50%); }
+}
+@keyframes hero-drop { from { opacity: 0; translate: 0 -80px; rotate: -14deg; } }
+@keyframes hero-petal {
+  from { opacity: 0; transform: scale(0) rotate(0deg); }
+  to { opacity: 1; transform: scale(1) rotate(180deg); }
+}
+
+:root {
+  /* Resorte (stiffness 60, damping 14) muestreado como easing CSS. */
+  --ease-spring-drop: linear(0, 0.0485, 0.158, 0.2907, 0.424, 0.5461, 0.6513, 0.7383, 0.8079, 0.8621, 0.9032, 0.9337, 0.9559, 0.9717, 0.9826, 0.99, 0.9948, 0.9979, 0.9997, 1.0007, 1.0012, 1.0013, 1.0013, 1.0012, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-anim {
+    animation: none !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }
