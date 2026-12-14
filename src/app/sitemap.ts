@@ -1,5 +1,8 @@
 import type { MetadataRoute } from "next";
 import { siteConfig } from "@/config/site";
+
+// Exportación estática: se genera como archivo durante `next build`.
+export const dynamic = "force-static";
 import { legalPages } from "@/data/legal";
 import { getProducts } from "@/data/products";
 

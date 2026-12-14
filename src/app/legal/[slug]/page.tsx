@@ -6,6 +6,9 @@ import { PageLoading } from "@/components/molecules/PageLoading";
 import { ContentTemplate } from "@/components/templates/ContentTemplate";
 import { getLegalPage, legalPages } from "@/data/legal";
 
+// Exportación estática: solo existen los slugs generados en el build; el resto es 404.
+export const dynamicParams = false;
+
 export function generateStaticParams() {
   return legalPages.map((p) => ({ slug: p.slug }));
 }

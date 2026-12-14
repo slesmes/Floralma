@@ -5,8 +5,27 @@ Tienda de Café Floralma (Supía, Caldas). Next.js 16 (App Router) + TypeScript 
 ```bash
 npm install
 npm run dev     # http://localhost:3000
-npm run build && npm start
+npm run build   # exportación estática en out/
 ```
+
+## Despliegue en Cloudflare (sitio estático)
+
+El proyecto usa `output: "export"`: `npm run build` genera `out/` con HTML/CSS/JS y no necesita servidor
+(`next start` no aplica). Las imágenes se sirven sin optimizar (`images.unoptimized`), `robots.txt` y
+`sitemap.xml` se generan en el build, y `public/_headers` define caché y cabeceras de seguridad.
+
+- **Cloudflare Pages** (conectando el repo): comando de build `npm run build`, directorio de salida `out`,
+  variable `NEXT_PUBLIC_SITE_URL=https://tu-dominio` si no es `https://floralma.co`.
+- **Cloudflare Workers (Static Assets)**: `npm run build && npm run deploy` (usa `wrangler.jsonc`).
+  `npm run preview` lo sirve en local como lo haría Cloudflare.
+
+Limitaciones del modo estático: nada de Server Actions, Route Handlers con `Request`, `cookies()`/`headers()`,
+rewrites/redirects en `next.config` ni rutas dinámicas fuera de `generateStaticParams` (cada café nuevo o
+página legal nueva requiere volver a compilar). La pasarela de pago tendrá que funcionar desde el cliente
+(widget/checkout alojado) o con una Cloudflare Function aparte.
+
+`scripts/fix-export-segments.mjs` (corre solo como `postbuild`) corrige un bug de Next al compilar en
+Windows, que deja mal nombrados los archivos de prefetch (`__next.*.txt`). En Linux no hace nada.
 
 ## Estructura (Atomic Design)
 
@@ -34,8 +53,6 @@ src/
 
 | Qué | Dónde |
 | --- | --- |
-| Precios | `src/data/products.ts` → `PRICE_BY_SIZE` (125 g, 250 g, 500 g, 2,5 kg) |
-| Historia de la familia | `src/data/content.ts` → `storyContent` |
 | **Reconocimientos** (hoy con textos e imágenes de referencia) | `src/data/content.ts` → `recognitionsContent` (el primero es el destacado); fotos en `public/images/reconocimientos/`; luego `isPlaceholder: false` |
 | Tarifa de envío y municipios sin costo | `src/config/site.ts` → `commerce.shipping` (lista de municipios DANE en `src/data/colombia.ts`) |
 | Textos legales | `src/data/legal.ts` |

@@ -1,0 +1,12 @@
+{
+  // Despliegue en Cloudflare Workers (Static Assets): `npm run build && npx wrangler deploy`
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "floralma-tienda",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./out",
+    // `/cafes` sirve `cafes.html`; rutas inexistentes muestran `404.html`.
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "404-page"
+  }
+}

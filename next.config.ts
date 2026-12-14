@@ -11,12 +11,18 @@ const extraDevOrigins = (process.env.ALLOWED_DEV_ORIGINS ?? "")
   .filter(Boolean);
 
 const nextConfig: NextConfig = {
+  /**
+   * Exportación estática: `npm run build` genera la carpeta `out/` con HTML/CSS/JS
+   * listos para Cloudflare Pages (o cualquier hosting estático). No hay servidor Node.
+   */
+  output: "export",
   allowedDevOrigins: ["*.trycloudflare.com", ...extraDevOrigins],
-  cacheComponents: true,
+  // `cacheComponents` / `partialPrefetching` (PPR) necesitan servidor y chocan con
+  // `output: "export"` (p. ej. en robots.txt y sitemap.xml). En un sitio estático no aportan nada.
   devIndicators: false,
-  partialPrefetching: true,
   images: {
-    formats: ["image/avif", "image/webp"],
+    // Sin servidor no existe el optimizador `/_next/image`: se sirven los archivos de `public/` tal cual.
+    unoptimized: true,
     qualities: [75, 85],
   },
   turbopack: {

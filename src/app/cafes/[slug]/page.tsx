@@ -7,6 +7,9 @@ import { ProductDetailTemplate } from "@/components/templates/ProductDetailTempl
 import { getProductBySlug, getProducts } from "@/data/products";
 import { productJsonLd } from "@/lib/structured-data";
 
+// Exportación estática: solo existen los slugs generados en el build; el resto es 404.
+export const dynamicParams = false;
+
 export function generateStaticParams() {
   return getProducts().map((p) => ({ slug: p.slug }));
 }

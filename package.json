@@ -5,7 +5,9 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
-    "start": "next start",
+    "postbuild": "node scripts/fix-export-segments.mjs out",
+    "preview": "npx wrangler dev",
+    "deploy": "npx wrangler deploy",
     "lint": "eslint"
   },
   "dependencies": {
