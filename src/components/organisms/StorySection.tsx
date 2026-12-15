@@ -86,11 +86,11 @@ export function StorySection() {
             >
               <div className="relative aspect-[4/5]">
                 <Image
-                  src="/images/productora-finca.jpg"
-                  alt="Productora de Floralma con sombrero en el patio de la finca, con cerezas de café y bolsas del producto"
+                  src="/images/productora-finca-1.jpeg"
+                  alt="Productora de Floralma con sombrero y bolsa del café"
                   fill
                   sizes="(min-width: 1024px) 22vw, 40vw"
-                  className="object-cover object-[35%_50%]"
+                  className="object-cover object-[100%_40%] sm:object-[100%_30%]"
                 />
               </div>
             </div>

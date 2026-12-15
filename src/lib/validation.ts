@@ -18,6 +18,7 @@ export const checkoutSchema = z.object({
   city: z.string({ error: "Elige la ciudad o municipio" }).min(1, "Elige la ciudad o municipio"),
   address: z.string().trim().min(6, "Escribe la dirección de entrega").max(160),
   notes: z.string().trim().max(400, "Máximo 400 caracteres").optional(),
+  acceptsTerms: z.literal(true, { error: "Debes aceptar los términos y condiciones" }),
   acceptsPolicy: z.literal(true, { error: "Debes aceptar la política de privacidad" }),
 }).refine((v) => isValidLocation(v.department, v.city), {
   path: ["city"],

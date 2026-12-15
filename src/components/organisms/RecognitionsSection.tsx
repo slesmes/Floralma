@@ -2,13 +2,13 @@
 
 import Image from "next/image";
 import { useRef } from "react";
-import { Badge } from "@/components/atoms/Badge";
 import { Container } from "@/components/atoms/Container";
 import { Eyebrow } from "@/components/atoms/Typography";
 import { FlowerMark } from "@/components/illustrations/FlowerMark";
 import { Laurel } from "@/components/illustrations/Laurel";
 import { recognitionsContent } from "@/data/content";
 import { useGsapContext } from "@/hooks/useGsapContext";
+import { cn } from "@/lib/utils";
 
 /**
  * Reconocimientos: un premio destacado con corona de laurel y una fila de
@@ -16,8 +16,12 @@ import { useGsapContext } from "@/hooks/useGsapContext";
  */
 export function RecognitionsSection() {
   const ref = useRef<HTMLElement>(null);
-  const { items, isPlaceholder } = recognitionsContent;
+  const { items } = recognitionsContent;
   const [featured, ...rest] = items;
+  // La cuadrícula se adapta a cuántos reconocimientos hay además del destacado,
+  // para que nunca quede una columna vacía en pantallas grandes.
+  const columns = Math.min(rest.length, 3);
+  const gridCols = { 1: "lg:mx-auto lg:max-w-3xl", 2: "lg:grid-cols-2 lg:gap-x-12", 3: "lg:grid-cols-3" }[columns];
 
   useGsapContext(ref, ({ gsap, root }) => {
     gsap.from(root.querySelectorAll("[data-rec-line]"), {
@@ -103,11 +107,6 @@ export function RecognitionsSection() {
           </div>
           <div className="flex max-w-sm flex-col gap-4 lg:items-end lg:text-right">
             <p className="text-lg leading-relaxed text-crema/75">{recognitionsContent.intro}</p>
-            {isPlaceholder ? (
-              <Badge tone="provisional" className="self-start text-crema/80 lg:self-end">
-                Información e imágenes de referencia
-              </Badge>
-            ) : null}
           </div>
         </header>
 
@@ -149,7 +148,7 @@ export function RecognitionsSection() {
               >
                 {featured.title}
               </h3>
-              <p data-rec-reveal className="max-w-lg text-lg leading-relaxed text-crema/75">
+              <p data-rec-reveal className="max-w-lg text-lg leading-relaxed text-crema/75 whitespace-pre-line">
                 {featured.description}
               </p>
             </div>
@@ -158,9 +157,9 @@ export function RecognitionsSection() {
 
         {/* Otros reconocimientos */}
         {rest.length > 0 ? (
-          <ul data-rec-grid className="mt-24 grid gap-6 sm:grid-cols-2 lg:grid-cols-3 lg:gap-8">
-            {rest.map((item, i) => (
-              <li key={item.id} data-rec-card className={i === 1 ? "lg:mt-16" : undefined}>
+          <ul data-rec-grid className={cn("mt-24 grid gap-6 lg:gap-8", columns > 1 && "sm:grid-cols-2", gridCols)}>
+            {rest.map((item) => (
+              <li key={item.id} data-rec-card>
                 <article aria-labelledby={`${item.id}-title`} className="group flex h-full flex-col">
                   <div className="relative aspect-[4/3] overflow-hidden rounded-[1.75rem] bg-tinta">
                     <Image
@@ -184,7 +183,9 @@ export function RecognitionsSection() {
                     >
                       {item.title}
                     </h3>
-                    <p className="text-sm leading-relaxed text-crema/65">{item.description}</p>
+                    <p className={cn("leading-relaxed text-crema/65 whitespace-pre-line", columns < 3 ? "text-base" : "text-sm")}>
+                      {item.description}
+                    </p>
                   </div>
                 </article>
               </li>

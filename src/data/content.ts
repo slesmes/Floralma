@@ -9,6 +9,7 @@ export const navigation = [
   { label: "Inicio", href: "/" },
   { label: "Nuestros cafés", href: "/cafes" },
   { label: "Nuestra historia", href: "/#historia" },
+  { label: "Reconocimientos", href: "/#reconocimientos" },
   { label: "Contacto", href: "/contacto" },
 ] as const;
 
@@ -61,9 +62,8 @@ export interface Recognition {
 }
 
 /**
- * Reconocimientos. ⚠️ CONTENIDO PROVISIONAL: textos de ejemplo e imágenes de
- * referencia. Reemplazar con la información y fotos reales de cada premio y
- * poner `isPlaceholder: false`. El primer elemento se muestra destacado.
+ * Reconocimientos entregados por Floralma. El primer elemento se muestra
+ * destacado; en las descripciones, una línea en blanco (\n\n) separa párrafos.
  */
 export const recognitionsContent: {
   eyebrow: string;
@@ -75,39 +75,31 @@ export const recognitionsContent: {
   eyebrow: "Reconocimientos",
   title: ["Un café", "que deja huella"],
   intro: "Los reconocimientos que ha recibido Floralma por su café y por el trabajo de su familia.",
-  isPlaceholder: true,
+  isPlaceholder: false,
   items: [
     {
       id: "reconocimiento-1",
-      year: "Año",
-      title: "Nombre del reconocimiento",
-      awardedBy: "Entidad que otorga el premio",
-      description: "Breve descripción del reconocimiento: categoría, puesto obtenido o motivo del premio.",
-      image: { src: "/images/reconocimientos/referencia-1.jpg", alt: "Imagen de referencia: entrega de un reconocimiento en un auditorio", width: 512, height: 640 },
+      year: "2022",
+      title: "Reto de Emprendedores 2022",
+      awardedBy: "Gobierno de Caldas",
+      description: "De un sueño de dos meses a ganadores departamentales.\n\nEn 2022, cuando nuestra marca (entonces llamada Alma de Café) llevaba apenas dos meses en el mercado, dimos un salto de fe. Sin experiencia previa en diseño, logos o negocios, pero con la certeza de tener un café extraordinario, aceptamos el reto de inscribirnos en la primera edición de Caldas Joven (Reto de Emprendedores 2022).\n\nCompetimos junto a emprendimientos de todo el departamento. Superamos cada filtro hasta llegar a la gran final, donde presentamos nuestro pitch y defendimos nuestra esencia frente a inversionistas y jurados. Ganar este reconocimiento y obtener el capital semilla para impulsar nuestra marca fue la confirmación que necesitábamos: aunque apenas estábamos aprendiendo el camino empresarial, nuestra pasión y la calidad de nuestro café nos estaban llevando por el rumbo correcto.",
+      image: { src: "/images/reconocimientos/referencia-2.jpeg", alt: "Equipo de Floralma con el cheque simbólico de 1.500.000 pesos y el trofeo del Reto de Emprendedores 2022 del Gobierno de Caldas", width: 720, height: 720 },
     },
     {
       id: "reconocimiento-2",
-      year: "Año",
-      title: "Nombre del reconocimiento",
-      awardedBy: "Entidad que otorga el premio",
-      description: "Breve descripción del reconocimiento.",
-      image: { src: "/images/reconocimientos/referencia-2.jpg", alt: "Imagen de referencia: degustación de café en un evento", width: 640, height: 360 },
+      year: "2024",
+      title: "Reconocimiento Nacional: Caficultora emprendedora más joven de Colombia",
+      awardedBy: "Federación Nacional de Cafeteros",
+      description: "La Federación Nacional de Cafeteros premió nuestra labor en la categoría Proyecto de Vida, un logro que nos llevó a ser portada nacional como ejemplo de juventud, transformación y diversificación cafetera. Este reconocimiento honra el trabajo en equipo con mis padres y hermanos, demostrando que el empalme generacional es el motor del campo colombiano. Hoy, Floralma no solo lleva mi nombre, sino la esencia de una nueva generación que apuesta por el territorio con el alma en cada grano.",
+      image: { src: "/images/reconocimientos/referencia-1.jpg", alt: "Alma Jannin León recibe la placa Proyecto de Vida de la Federación Nacional de Cafeteros en un auditorio en Bogotá", width: 1440, height: 1800 },
     },
     {
       id: "reconocimiento-3",
-      year: "Año",
-      title: "Nombre del reconocimiento",
-      awardedBy: "Entidad que otorga el premio",
-      description: "Breve descripción del reconocimiento.",
-      image: { src: "/images/reconocimientos/referencia-3.jpg", alt: "Imagen de referencia: participación en una feria de cafés especiales", width: 360, height: 640 },
-    },
-    {
-      id: "reconocimiento-4",
-      year: "Año",
-      title: "Nombre del reconocimiento",
-      awardedBy: "Entidad que otorga el premio",
-      description: "Breve descripción del reconocimiento.",
-      image: { src: "/images/reconocimientos/referencia-4.jpg", alt: "Imagen de referencia: panel y asistentes en un evento cafetero", width: 360, height: 640 },
+      year: "2021",
+      title: "El origen de Floralma",
+      awardedBy: "Comité de Cafeteros de Caldas",
+      description: "Todo lo hecho con el alma da grandes frutos.\n\nLa historia de Floralma comenzó en 2021, en nuestra Finca Las Brisas (Supía, Caldas). Ese año, el Comité de Cafeteros de Caldas reconoció el trabajo de nuestro padre, Norbeiro León, y de toda nuestra familia, otorgándonos un puntaje excepcional de 87.65 puntos en nuestra Variedad Castillo de proceso lavado.\n\nEse logro fue el reflejo de casi 10 años de aprendizaje empírico, esfuerzo diario y amor por la tierra. Cuando le preguntaron a mi papá cuál había sido el secreto detrás de una taza tan especial, su respuesta se convirtió en el lema que hoy define nuestra marca: «Todo lo que se hace con el alma y con el corazón siempre tiene grandes resultados».\n\nAsí nació Floralma: para llevar a tu taza la tradición de nuestras montañas y el verdadero amor hecho sabor.",
+      image: { src: "/images/reconocimientos/referencia-3.jpeg", alt: "Pieza Caldas Cafés de Alta Calidad del Comité de Cafeteros con la familia de Norbeiro de Jesús León Trejos y los datos de la Finca Las Brisas en Supía", width: 558, height: 471 },
     },
   ],
 };

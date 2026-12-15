@@ -34,16 +34,31 @@ async function LegalContent({ params }: { params: PageProps<"/legal/[slug]">["pa
       breadcrumbs={[{ label: "Inicio", href: "/" }, { label: page.title }]}
     >
       <div className="max-w-3xl">
-        <Badge tone="provisional" className="mb-10 text-cafe-suave">
-          Documento provisional
-        </Badge>
+        {page.provisional && (
+          <Badge tone="provisional" className="mb-10 text-cafe-suave">
+            Documento provisional
+          </Badge>
+        )}
+        {page.updatedAt && <p className="mb-6 text-sm text-cafe-suave">Última actualización: {page.updatedAt}</p>}
+        {page.intro && <p className="mb-12 text-lg">{page.intro}</p>}
         <div className="flex flex-col gap-10">
           {page.sections.map((s, i) => (
             <section key={s.heading} aria-labelledby={`legal-${i}`}>
               <h2 id={`legal-${i}`} className="font-display text-2xl">
                 {i + 1}. {s.heading}
               </h2>
-              <p className="mt-3 text-cafe-suave">{s.body}</p>
+              {(Array.isArray(s.body) ? s.body : [s.body]).map((paragraph) => (
+                <p key={paragraph} className="mt-3 text-cafe-suave">
+                  {paragraph}
+                </p>
+              ))}
+              {s.items && (
+                <ol className="mt-3 list-decimal space-y-2 pl-6 text-cafe-suave marker:text-cafe">
+                  {s.items.map((item) => (
+                    <li key={item}>{item}</li>
+                  ))}
+                </ol>
+              )}
             </section>
           ))}
         </div>

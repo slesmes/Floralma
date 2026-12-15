@@ -13,7 +13,7 @@ export function ProductGrid({ entries, className }: { entries: CatalogEntry[]; c
   return (
     <div className={cn("grid gap-6 md:grid-cols-2 lg:gap-10", className)}>
       {entries.map((entry, i) => (
-        <div key={entry.key} className={cn(i % 2 === 1 && "md:mt-24")}>
+        <div key={entry.key}>
           <ProductCard
             product={entry.product}
             initialGrind={entry.grind}

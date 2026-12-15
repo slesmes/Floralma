@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Clock, MapPin, Phone } from "lucide-react";
+import { Clock, Mail, MapPin, Phone } from "lucide-react";
 import { SocialIcon } from "@/components/atoms/Icon";
 import { Logo } from "@/components/atoms/Logo";
 import { OriginSeal } from "@/components/illustrations/OriginSeal";
@@ -95,6 +95,12 @@ export function Footer() {
               <Phone className="mt-0.5 h-4 w-4 shrink-0 text-naranja" aria-hidden />
               {contact.phoneDisplay}
             </a>
+            {contact.email ? (
+              <a href={`mailto:${contact.email}`} className="flex gap-3 break-all text-crema/80 transition-colors hover:text-crema">
+                <Mail className="mt-0.5 h-4 w-4 shrink-0 text-naranja" aria-hidden />
+                {contact.email}
+              </a>
+            ) : null}
             <div className="flex gap-3 text-crema/80">
               <Clock className="mt-0.5 h-4 w-4 shrink-0 text-naranja" aria-hidden />
               <ul className="flex flex-col gap-1 text-sm">

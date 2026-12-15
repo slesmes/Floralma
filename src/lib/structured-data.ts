@@ -11,6 +11,7 @@ export function organizationJsonLd() {
     slogan: siteConfig.claim,
     foundingDate: String(siteConfig.established),
     telephone: siteConfig.contact.phoneE164,
+    ...(siteConfig.contact.email ? { email: siteConfig.contact.email } : {}),
     address: {
       "@type": "PostalAddress",
       addressLocality: siteConfig.location.town,

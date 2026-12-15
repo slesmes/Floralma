@@ -6,6 +6,12 @@
 export const siteConfig = {
   name: "Floralma",
   legalName: "Floralma Café", // TODO: confirmar razón social
+  /** Titular del comercio (persona natural), usada en los documentos legales. */
+  owner: {
+    name: "Alma Jannin León Marulanda",
+    idType: "cédula de ciudadanía",
+    idNumber: "1.060.586.560",
+  },
   tagline: "Café de Supía",
   claim: "Desde el corazón dulce de Colombia",
   description:
@@ -17,6 +23,7 @@ export const siteConfig = {
 
   location: {
     farm: "Finca Las Brisas",
+    vereda: "La Loma",
     town: "Supía",
     region: "Caldas",
     country: "Colombia",
@@ -27,7 +34,7 @@ export const siteConfig = {
     phoneE164: "+573156461481",
     whatsappNumber: "573156461481",
     whatsappShortLink: "https://wa.link/u23v7q",
-    email: null as string | null, // TODO: añadir correo de contacto
+    email: "floralmacafe@gmail.com" as string | null,
   },
 
   schedule: [

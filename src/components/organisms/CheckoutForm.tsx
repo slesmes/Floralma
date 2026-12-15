@@ -189,6 +189,31 @@ export function CheckoutForm() {
             <input
               type="checkbox"
               className="mt-0.5 h-5 w-5 shrink-0 accent-naranja-hondo"
+              aria-invalid={Boolean(errors.acceptsTerms) || undefined}
+              aria-describedby={errors.acceptsTerms ? "acceptsTerms-error" : undefined}
+              {...register("acceptsTerms")}
+            />
+            <span>
+              He leído y acepto los{" "}
+              <Link href="/legal/terminos" target="_blank" className="font-medium text-cafe underline underline-offset-4">
+                términos y condiciones
+              </Link>
+              .
+            </span>
+          </label>
+          {errors.acceptsTerms ? (
+            <p id="acceptsTerms-error" role="alert" className="flex items-center gap-1.5 text-xs font-medium text-naranja-hondo">
+              <CircleAlert className="h-3.5 w-3.5" aria-hidden />
+              {errors.acceptsTerms.message}
+            </p>
+          ) : null}
+        </div>
+
+        <div className="flex flex-col gap-2">
+          <label className="flex items-start gap-3 text-sm text-cafe-suave">
+            <input
+              type="checkbox"
+              className="mt-0.5 h-5 w-5 shrink-0 accent-naranja-hondo"
               aria-invalid={Boolean(errors.acceptsPolicy) || undefined}
               aria-describedby={errors.acceptsPolicy ? "acceptsPolicy-error" : undefined}
               {...register("acceptsPolicy")}

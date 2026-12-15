@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Clock, MapPin, Phone } from "lucide-react";
+import { Clock, Mail, MapPin, Phone } from "lucide-react";
 import { SocialIcon } from "@/components/atoms/Icon";
 import { ContactForm } from "@/components/organisms/ContactForm";
 import { ContentTemplate } from "@/components/templates/ContentTemplate";
@@ -51,6 +51,17 @@ export default function ContactPage() {
                 </a>
               </span>
             </p>
+            {contact.email ? (
+              <p className="flex gap-4">
+                <Mail className="mt-1 h-5 w-5 shrink-0 text-naranja" aria-hidden />
+                <span className="min-w-0">
+                  <span className="block text-xs font-semibold uppercase tracking-[0.2em] text-crema/60">Correo</span>
+                  <a href={`mailto:${contact.email}`} className="break-all underline-offset-4 hover:underline">
+                    {contact.email}
+                  </a>
+                </span>
+              </p>
+            ) : null}
             <div className="flex gap-4">
               <Clock className="mt-1 h-5 w-5 shrink-0 text-naranja" aria-hidden />
               <div>
