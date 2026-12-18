@@ -9,8 +9,8 @@ export const siteConfig = {
   /** Titular del comercio (persona natural), usada en los documentos legales. */
   owner: {
     name: "Alma Jannin León Marulanda",
-    idType: "cédula de ciudadanía",
-    idNumber: "1.060.586.560",
+    /** NIT de persona natural: número de cédula + dígito de verificación. */
+    nit: "1.060.586.540-1",
   },
   tagline: "Café de Supía",
   claim: "Desde el corazón dulce de Colombia",

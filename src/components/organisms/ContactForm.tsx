@@ -3,6 +3,7 @@
 import { zodResolver } from "@hookform/resolvers/zod";
 import { AnimatePresence, motion } from "motion/react";
 import { Check } from "lucide-react";
+import Link from "next/link";
 import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { Button } from "@/components/atoms/Button";
@@ -49,6 +50,13 @@ export function ContactForm() {
       <Button type="submit" size="lg" iconLeft={<SocialIcon id="whatsapp" className="relative h-4 w-4" />}>
         Enviar por WhatsApp
       </Button>
+      <p className="text-xs leading-relaxed text-cafe-suave">
+        Al enviar abriremos WhatsApp con tu mensaje. Tus datos se tratan según nuestra{" "}
+        <Link href="/legal/privacidad" target="_blank" className="font-medium text-cafe underline underline-offset-4">
+          política de privacidad
+        </Link>
+        .
+      </p>
       <AnimatePresence>
         {opened ? (
           <motion.p

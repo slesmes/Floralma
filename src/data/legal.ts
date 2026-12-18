@@ -6,10 +6,13 @@ import { formatCurrency } from "@/lib/utils";
  * Páginas legales. Las marcadas `provisional: true` aún son una ESTRUCTURA
  * PROVISIONAL que debe ser redactada/validada por Floralma y su asesoría legal.
  */
+/** Bloque de contenido: párrafo, subtítulo o lista con viñetas. */
+export type LegalBlock = string | { subheading: string } | { bullets: string[] };
+
 export interface LegalSection {
   heading: string;
-  /** Uno o varios párrafos. */
-  body: string | string[];
+  /** Uno o varios párrafos, con subtítulos y listas intercaladas si hace falta. */
+  body: string | LegalBlock[];
   /** Lista opcional que se muestra después de los párrafos. */
   items?: string[];
 }
@@ -29,7 +32,8 @@ const pending = "Contenido pendiente de redacción por parte de Floralma.";
 
 const { owner, contact, location } = siteConfig;
 const instagram = siteConfig.social.find((s) => s.id === "instagram");
-const ownerId = `${owner.name}, persona natural identificada con ${owner.idType} n.º ${owner.idNumber}`;
+const brand = siteConfig.name.toUpperCase();
+const ownerId = `${owner.name}, persona natural identificada con NIT ${owner.nit}`;
 const address = `${location.farm}, vereda ${location.vereda}, ${location.town}, ${location.region}, ${location.country}`;
 const emailLine = contact.email ? `, por correo electrónico a ${contact.email}` : "";
 const contactLine = `WhatsApp y teléfono ${contact.phoneDisplay}${emailLine}${instagram ? `, o por Instagram ${instagram.handle}` : ""}`;
@@ -43,7 +47,7 @@ export const legalPages: LegalPage[] = [
     slug: "terminos",
     title: "Términos y condiciones",
     provisional: false,
-    updatedAt: "14 de diciembre de 2026",
+    updatedAt: "17 de diciembre de 2026",
     intro: `Estos términos regulan el uso de este sitio web y la compra de los productos de ${siteConfig.name}. Te pedimos leerlos con atención antes de hacer tu pedido.`,
     sections: [
       {
@@ -102,10 +106,23 @@ export const legalPages: LegalPage[] = [
         ],
       },
       {
-        heading: "Derecho de retracto",
+        heading: "Retracto y devoluciones voluntarias",
         body: [
-          "De acuerdo con el artículo 47 de la Ley 1480 de 2011 (Estatuto del Consumidor), en las compras a distancia puedes retractarte dentro de los 5 días hábiles siguientes a la entrega del producto.",
-          "Como el café es un alimento, por razones de higiene e inocuidad solo podemos recibir productos con el empaque sellado, sin abrir y en las mismas condiciones en que los recibiste. Para ejercer el retracto, escríbenos dentro de ese plazo. Los costos de transporte de la devolución corren por tu cuenta, y te reintegraremos el dinero pagado dentro de los 30 días calendario siguientes a la fecha en que ejerciste tu derecho.",
+          "De conformidad con el artículo 47, numerales 4 y 6, de la Ley 1480 de 2011 (Estatuto del Consumidor), el derecho de retracto contempla excepciones para los bienes que, por su naturaleza, no puedan ser devueltos o puedan deteriorarse o caducar con rapidez, así como para los bienes perecederos.",
+          `Teniendo en cuenta la naturaleza alimenticia y consumible del café comercializado por ${brand}, consideramos que estos productos se encuentran comprendidos dentro de las excepciones legales al derecho de retracto. Esta interpretación se fundamenta en el Concepto Jurídico SIC No. 16-062808 de 2016 y en la Sentencia de la Delegatura para Asuntos Jurisdiccionales de la SIC No. 8128 de 2025 (Radicado 23-488155), que desarrolla la aplicación de dichas excepciones respecto de productos alimenticios, incluso cuando cuentan con condiciones de conservación prolongada.`,
+          "Lo anterior no afecta los derechos del consumidor relacionados con la garantía legal, productos defectuosos, pedidos incorrectos o cualquier otra protección reconocida por la legislación colombiana.",
+          { subheading: "Devoluciones voluntarias" },
+          `Sin perjuicio de lo anterior, ${brand} ofrece voluntariamente la posibilidad de solicitar la devolución de los productos dentro de los cinco (5) días hábiles siguientes a su entrega, sin necesidad de justificar la decisión, siempre que se cumplan las siguientes condiciones:`,
+          {
+            bullets: [
+              "El producto debe estar sin abrir, con su empaque original completamente sellado y sin señales de manipulación.",
+              `El cliente deberá coordinar con ${brand} el envío del producto de regreso. Los costos de transporte de esta devolución voluntaria estarán a cargo del cliente.`,
+              `Una vez recibido el producto y verificado el cumplimiento de las condiciones anteriores, ${brand} reembolsará el valor pagado por el producto dentro de los quince (15) días calendario siguientes a su recepción, mediante el mismo medio de pago utilizado en la compra o por otro medio acordado con el cliente.`,
+            ],
+          },
+          `Si el producto no cumple las condiciones establecidas para esta devolución voluntaria, ${brand} informará al cliente y coordinará la devolución del producto, sin que haya lugar al reembolso bajo esta política voluntaria.`,
+          `Si una autoridad competente determina que el derecho de retracto legal resulta aplicable a alguno de nuestros productos, ${brand} lo respetará en los términos y condiciones establecidos en el artículo 47 de la Ley 1480 de 2011.`,
+          "Esta política voluntaria no limita ni sustituye los derechos del consumidor relacionados con la garantía legal, productos defectuosos, pedidos incorrectos, la reversión del pago cuando corresponda, ni cualquier otro derecho reconocido por la legislación colombiana.",
         ],
       },
       {
@@ -152,7 +169,7 @@ export const legalPages: LegalPage[] = [
       },
       {
         heading: "Contacto",
-        body: `${owner.name} · ${owner.idType.charAt(0).toUpperCase()}${owner.idType.slice(1)} n.º ${owner.idNumber} · ${address} · WhatsApp y teléfono ${contact.phoneDisplay}${contact.email ? ` · ${contact.email}` : ""}.`,
+        body: `${owner.name} · NIT ${owner.nit} · ${address} · WhatsApp y teléfono ${contact.phoneDisplay}${contact.email ? ` · ${contact.email}` : ""}.`,
       },
     ],
   },
@@ -160,7 +177,7 @@ export const legalPages: LegalPage[] = [
     slug: "privacidad",
     title: "Política de privacidad",
     provisional: false,
-    updatedAt: "15 de diciembre de 2026",
+    updatedAt: "18 de diciembre de 2026",
     intro: `En ${siteConfig.name} cuidamos la información que nos confías. Esta política explica qué datos personales recogemos, para qué los usamos y cómo puedes conocerlos, actualizarlos o pedir que los eliminemos, de acuerdo con la Ley 1581 de 2012 y el Decreto 1074 de 2015.`,
     sections: [
       {
@@ -178,10 +195,10 @@ export const legalPages: LegalPage[] = [
         heading: "Datos que recopilamos",
         body: "Solo pedimos los datos necesarios para atenderte. Según cómo interactúes con nosotros, podemos recoger:",
         items: [
-          "Al hacer un pedido: nombre completo, correo electrónico, teléfono, departamento, municipio, dirección de entrega y las notas que quieras agregar.",
+          "Al hacer un pedido: nombre completo, correo electrónico, teléfono, departamento, municipio, dirección de entrega, las notas que quieras agregar y la constancia de que aceptaste los términos y condiciones y esta política, con la fecha y la hora.",
           "Al escribirnos desde el formulario de contacto: tu nombre, tu correo (si decides darlo) y el mensaje.",
           "Al comunicarte por WhatsApp, teléfono, correo o redes sociales: los datos y mensajes que nos compartas en esa conversación.",
-          "Al navegar por el sitio: el carrito de compras se guarda solo en tu propio navegador para que no pierdas tus productos; no lo recibimos ni lo almacenamos nosotros. El proveedor de alojamiento del sitio puede registrar datos técnicos básicos, como la dirección IP y el tipo de navegador, por motivos de seguridad y funcionamiento.",
+          "Al navegar por el sitio: el carrito de compras se guarda solo en tu propio navegador para que no pierdas tus productos; no lo recibimos ni lo almacenamos nosotros. Cloudflare, el proveedor de alojamiento del sitio, puede registrar datos técnicos básicos, como la dirección IP y el tipo de navegador, por motivos de seguridad y funcionamiento.",
         ],
       },
       {
@@ -192,38 +209,74 @@ export const legalPages: LegalPage[] = [
         ],
       },
       {
-        heading: "Para qué usamos tus datos",
-        body: "Usamos tus datos personales para:",
-        items: [
-          "Recibir, confirmar, preparar y entregar tus pedidos, y coordinar el pago.",
-          "Comunicarnos contigo sobre el estado de tu pedido, la entrega o cualquier novedad.",
-          "Atender tus preguntas, peticiones, quejas, reclamos, solicitudes de garantía y de retracto.",
-          "Emitir los documentos de venta y cumplir las obligaciones legales, contables y tributarias que correspondan.",
-          "Enviarte información sobre nuestros cafés, novedades y promociones, solo si nos autorizas a hacerlo. Puedes pedir que dejemos de enviártela en cualquier momento.",
-        ],
-      },
-      {
-        heading: "Autorización",
+        heading: "Para qué usamos tus datos y con qué fundamento",
         body: [
-          "Al marcar la casilla de aceptación en el formulario de pedido, al enviarnos tus datos por el formulario de contacto o al escribirnos por nuestros canales, nos das tu autorización previa, expresa e informada para tratar tus datos con las finalidades descritas en esta política.",
-          "Conservamos prueba de esa autorización y puedes revocarla en cualquier momento, salvo cuando debamos conservar los datos por un deber legal o contractual, por ejemplo mientras un pedido esté en curso.",
+          "No todos los usos de tus datos se basan en lo mismo. Algunos son necesarios para cumplir la compra que nos pides, otros los exige la ley y otros dependen solo de tu consentimiento.",
+          { subheading: "Para cumplir tu compra (relación contractual)" },
+          {
+            bullets: [
+              "Recibir, confirmar, preparar y entregar tus pedidos, y coordinar el pago.",
+              "Comunicarnos contigo sobre el estado de tu pedido, la entrega o cualquier novedad.",
+              "Atender peticiones, quejas, reclamos, solicitudes de garantía y devoluciones relacionadas con tu compra.",
+            ],
+          },
+          "Sin estos datos no podemos atender tu pedido. Mientras el pedido o un reclamo sobre él esté en curso, los necesitamos para cumplir lo acordado contigo.",
+          { subheading: "Para cumplir obligaciones legales" },
+          {
+            bullets: [
+              "Emitir los documentos de venta y llevar los soportes contables y tributarios de cada compra.",
+              "Responder por la garantía legal y por los reclamos que presentes ante nosotros o ante la Superintendencia de Industria y Comercio.",
+              "Atender los requerimientos de autoridades públicas en ejercicio de sus funciones.",
+            ],
+          },
+          "Estos datos los conservamos porque la ley nos obliga, incluso si revocas tu autorización o pides que los eliminemos.",
+          { subheading: "Con tu consentimiento" },
+          {
+            bullets: [
+              "Responder las consultas que nos envías por el formulario de contacto o por nuestros canales cuando no hay un pedido de por medio.",
+              "Enviarte información sobre nuestros cafés, novedades y promociones, solo si nos autorizas expresamente a hacerlo.",
+            ],
+          },
+          "Puedes retirar este consentimiento en cualquier momento, y dejaremos de usar tus datos para estos fines.",
         ],
       },
       {
-        heading: "Con quién compartimos tus datos",
+        heading: "Autorización y prueba",
         body: [
-          "No vendemos, alquilamos ni cedemos tus datos personales. Solo los compartimos cuando es necesario para atender tu pedido o cuando la ley lo exige:",
-        ],
-        items: [
-          "Empresas de transporte y mensajería, a las que entregamos tu nombre, teléfono y dirección para llevar el pedido.",
-          "Entidades financieras o pasarelas de pago, cuando corresponda, para procesar y verificar el pago.",
-          "Proveedores de servicios tecnológicos que usamos para operar, como el alojamiento del sitio web y WhatsApp, por donde se envían los pedidos y mensajes.",
-          "Autoridades públicas, cuando lo soliciten en ejercicio de sus funciones legales.",
+          { subheading: "Al hacer un pedido" },
+          "Antes de enviar el pedido debes marcar las casillas con las que aceptas los términos y condiciones y esta política. El mensaje de pedido que nos envías por WhatsApp incluye una línea con esa aceptación, la fecha, la hora y la versión de cada documento. Conservamos ese mensaje como prueba de tu autorización.",
+          { subheading: "Al escribirnos desde el formulario de contacto" },
+          "Debajo del botón de envío te informamos que abriremos WhatsApp con tu mensaje y que tus datos se tratan según esta política. Al enviar el mensaje nos das tu autorización, y conservamos la conversación como prueba.",
+          { subheading: "Para promociones" },
+          "Solo te enviaremos información comercial si nos das tu autorización expresa para ello. Te la pediremos por separado y guardaremos la constancia.",
+          { subheading: "Revocación" },
+          "Puedes revocar tu autorización en cualquier momento. La revocación no aplica a los datos que debamos conservar para cumplir un pedido en curso o una obligación legal, como los soportes contables de una compra: en ese caso dejamos de usarlos para cualquier otro fin y los guardamos solo durante el plazo que exige la ley.",
         ],
       },
       {
-        heading: "Transferencia internacional",
-        body: "Algunos de los servicios tecnológicos que usamos, como WhatsApp, el correo electrónico y el alojamiento del sitio, pueden almacenar información en servidores ubicados fuera de Colombia. Al aceptar esta política autorizas que tus datos se transmitan a esos proveedores, que deben tratarlos con medidas de seguridad adecuadas y solo para prestarnos el servicio.",
+        heading: "Encargados y terceros que reciben tus datos",
+        body: [
+          "No vendemos, alquilamos ni cedemos tus datos personales. Solo los compartimos con los siguientes proveedores y terceros, en la medida necesaria para atender tu pedido o cumplir la ley:",
+          {
+            bullets: [
+              "Cloudflare, Inc.: aloja y entrega este sitio web. Puede procesar datos técnicos de tu visita, como la dirección IP y el tipo de navegador.",
+              "Meta Platforms, Inc., a través de WhatsApp: es el canal por el que nos llegan los pedidos y los mensajes del formulario de contacto, y por el que te atendemos. Si nos escribes por Instagram, ese servicio también es de Meta.",
+              `Google LLC, a través de Gmail: es el servicio de nuestro correo electrónico${contact.email ? ` (${contact.email})` : ""}, por el que podemos recibir y responder tus mensajes.`,
+              "La empresa de transporte o mensajería que lleve tu pedido, a la que entregamos tu nombre, teléfono y dirección. Te diremos cuál es al confirmar el envío.",
+              "La entidad financiera o la pasarela de pago que uses, cuando corresponda, para procesar y verificar el pago. Cuando habilitemos el pago en línea, identificaremos la pasarela en esta política.",
+              "Autoridades públicas, cuando lo soliciten en ejercicio de sus funciones legales.",
+            ],
+          },
+          "Cloudflare, Meta, Google y la empresa de transporte actúan como encargados del tratamiento: solo procesan tus datos conforme a nuestras instrucciones y para las finalidades de esta política, bajo deberes de seguridad y confidencialidad. Sus propias políticas aplican únicamente respecto de su relación contigo cuando usas directamente sus servicios (por ejemplo, WhatsApp). Frente a ti, la responsable del tratamiento sigue siendo la titular de Floralma.",
+          "Las entidades financieras y las autoridades reciben los datos en ejercicio de sus propias funciones y obligaciones legales.",
+        ],
+      },
+      {
+        heading: "Transmisión internacional de datos a encargados",
+        body: [
+          "Cloudflare, Meta (WhatsApp e Instagram) y Google (Gmail) pueden procesar tus datos en servidores ubicados en Estados Unidos y en otros países fuera de Colombia. Lo hacen en calidad de encargados del tratamiento, solo para prestarnos el servicio y bajo obligaciones de seguridad y confidencialidad.",
+          "Si alguna vez necesitáramos transferir datos a un tercero que actúe como responsable en el exterior, te pediremos autorización previa, expresa e informada, salvo que la ley permita otra cosa.",
+        ],
       },
       {
         heading: "Cómo protegemos tus datos",
@@ -251,7 +304,19 @@ export const legalPages: LegalPage[] = [
       },
       {
         heading: "Cuánto tiempo conservamos tus datos",
-        body: "Conservamos tus datos mientras sean necesarios para las finalidades descritas, mientras tengas una relación comercial con nosotros o mientras lo exija la ley, por ejemplo por obligaciones contables y tributarias. Cumplido ese tiempo, los eliminamos.",
+        body: [
+          "Conservamos tus datos solo durante el tiempo necesario para cada finalidad:",
+          {
+            bullets: [
+              "Datos de pedidos y soportes contables y tributarios: durante la relación comercial y 5 años más, contados desde la fecha de la compra, o el plazo mayor que llegue a exigir la ley.",
+              "Reclamos, garantías y devoluciones: hasta que se resuelvan y, después, por el mismo plazo de los datos del pedido al que correspondan.",
+              "Consultas sin compra, por el formulario de contacto o nuestros canales: hasta 12 meses después de la última comunicación.",
+              "Datos para envío de promociones: hasta que revoques tu autorización.",
+              "Datos técnicos de navegación: no los guardamos nosotros; Cloudflare los conserva según sus propios plazos.",
+            ],
+          },
+          "Cumplido el plazo que corresponda, eliminamos los datos o los anonimizamos para que no permitan identificarte.",
+        ],
       },
       {
         heading: "Vigencia y cambios",

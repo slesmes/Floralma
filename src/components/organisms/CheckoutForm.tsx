@@ -16,6 +16,7 @@ import { EmptyCart } from "@/components/molecules/EmptyCart";
 import { FormField } from "@/components/molecules/FormField";
 import { siteConfig } from "@/config/site";
 import { COLOMBIA_DEPARTMENTS, getMunicipalities } from "@/data/colombia";
+import { getLegalPage } from "@/data/legal";
 import { useCart } from "@/hooks/useCart";
 import { getPaymentGateway, type CheckoutResult } from "@/lib/payments";
 import { getShippingCost } from "@/lib/shipping";
@@ -23,6 +24,35 @@ import { formatCurrency } from "@/lib/utils";
 import { checkoutSchema, type CheckoutValues } from "@/lib/validation";
 import { buildWhatsAppUrl } from "@/lib/whatsapp";
 import type { ResolvedCartLine } from "@/types/cart";
+
+/** Fecha y hora de Colombia en formato dd/mm/aaaa hh:mm (24 h). */
+function formatColombiaDateTime(date: Date) {
+  const parts = Object.fromEntries(
+    new Intl.DateTimeFormat("es-CO", {
+      timeZone: "America/Bogota",
+      day: "2-digit",
+      month: "2-digit",
+      year: "numeric",
+      hour: "2-digit",
+      minute: "2-digit",
+      hourCycle: "h23",
+    })
+      .formatToParts(date)
+      .map((p) => [p.type, p.value]),
+  );
+  return `${parts.day}/${parts.month}/${parts.year} ${parts.hour}:${parts.minute}`;
+}
+
+/**
+ * Constancia de aceptación que viaja en el mensaje del pedido: es la prueba de
+ * la autorización mientras no exista un backend que la registre.
+ */
+function buildAcceptanceLine(acceptedAt: Date) {
+  const terms = getLegalPage("terminos")?.updatedAt;
+  const privacy = getLegalPage("privacidad")?.updatedAt;
+  const versions = [terms && `términos del ${terms}`, privacy && `política del ${privacy}`].filter(Boolean).join("; ");
+  return `Aceptó términos y condiciones y política de privacidad: sí — ${formatColombiaDateTime(acceptedAt)} (hora Colombia)${versions ? ` · Versiones: ${versions}` : ""}`;
+}
 
 function buildOrderMessage(values: CheckoutValues, lines: ResolvedCartLine[], subtotal: number, shipping: number) {
   const items = lines
@@ -41,7 +71,9 @@ function buildOrderMessage(values: CheckoutValues, lines: ResolvedCartLine[], su
     `Correo: ${values.email}`,
     `Teléfono: ${values.phone}`,
     `Entrega: ${values.address}, ${values.city}, ${values.department}`,
-    values.notes ? `Notas: ${values.notes}` : "",
+    values.notes ? `Notas: ${values.notes}` : null,
+    "",
+    buildAcceptanceLine(new Date()),
   ]
     .filter((l) => l !== null)
     .join("\n")
