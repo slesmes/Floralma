@@ -28,8 +28,6 @@ export interface LegalPage {
   sections: LegalSection[];
 }
 
-const pending = "Contenido pendiente de redacción por parte de Floralma.";
-
 const { owner, contact, location } = siteConfig;
 const instagram = siteConfig.social.find((s) => s.id === "instagram");
 const brand = siteConfig.name.toUpperCase();
@@ -47,7 +45,7 @@ export const legalPages: LegalPage[] = [
     slug: "terminos",
     title: "Términos y condiciones",
     provisional: false,
-    updatedAt: "17 de diciembre de 2026",
+    updatedAt: "18 de diciembre de 2026",
     intro: `Estos términos regulan el uso de este sitio web y la compra de los productos de ${siteConfig.name}. Te pedimos leerlos con atención antes de hacer tu pedido.`,
     sections: [
       {
@@ -69,7 +67,7 @@ export const legalPages: LegalPage[] = [
         body: [
           "Vendemos café tostado de origen, producido en Supía, Caldas, en grano o molido y en las presentaciones que se muestran en el sitio. La ficha de cada producto describe su origen, variedad, tostión, perfil de taza y presentaciones disponibles.",
           "Las fotografías son de referencia. El color, el empaque o la etiqueta pueden variar levemente sin que cambien las características del café. Como producto agrícola, el perfil de taza puede tener pequeñas variaciones entre cosechas.",
-          "Todos los productos están sujetos a disponibilidad. Si después de recibir tu pedido un producto se agota, te avisaremos para ofrecerte un cambio por otra presentación o la devolución del dinero que hayas pagado por él.",
+          "Todos los productos están sujetos a disponibilidad. Si algún producto no está disponible al confirmar tu pedido, te lo informaremos de inmediato y podrás cambiarlo por otra presentación o recibir la devolución de lo pagado por él.",
         ],
       },
       {
@@ -85,7 +83,7 @@ export const legalPages: LegalPage[] = [
         items: [
           "Eliges tus productos, el tipo de molienda y la presentación, y los agregas al carrito.",
           "En la página de pago diligencias tus datos de contacto y la dirección de entrega. El sitio te muestra el resumen con el valor de los productos, el costo de envío y el total.",
-          "Envías el pedido por WhatsApp. Te confirmaremos la disponibilidad, el valor total, los medios de pago y el tiempo estimado de entrega.",
+          "Envías el pedido por WhatsApp. Antes de que pagues, te confirmaremos la disponibilidad, el valor total, los medios de pago y el tiempo estimado de entrega.",
           "La compra queda en firme cuando confirmamos tu pedido y verificamos el pago. Desde ese momento lo preparamos para el envío.",
         ],
       },
@@ -101,8 +99,11 @@ export const legalPages: LegalPage[] = [
         heading: "Envíos y entregas",
         body: [
           `Enviamos a cualquier municipio de Colombia. El envío tiene un costo de ${formatCurrency(NATIONAL_SHIPPING_RATE)} por pedido, y las entregas en ${FREE_SHIPPING_CITIES} no tienen costo de envío.`,
-          "El tiempo estimado de entrega te lo informamos al confirmar el pedido y depende del municipio de destino y de la transportadora. Salvo que acordemos otra cosa contigo, el plazo máximo de entrega es de 30 días calendario contados desde la confirmación del pedido; si no lo cumplimos, puedes cancelar la compra y te devolveremos lo pagado.",
-          "Es tu responsabilidad indicar una dirección de entrega completa y correcta y que haya alguien para recibir el pedido. Si el pedido es devuelto por datos errados o porque nadie lo recibió, el nuevo envío puede tener un costo adicional.",
+          "Antes de que pagues te informaremos el tiempo estimado de entrega, que depende del municipio de destino y de la transportadora. Salvo que acordemos otro plazo contigo, entregaremos tu pedido a más tardar en 30 días calendario contados desde el día siguiente a la fecha en que nos enviaste tu pedido; si no lo cumplimos, puedes cancelar la compra y te devolveremos todo lo pagado, incluido el envío, sin retenciones ni descuentos.",
+          "Es tu responsabilidad indicar una dirección de entrega completa, correcta y actualizada, y un número de contacto válido, y que haya una persona disponible para recibir el pedido. Si el pedido no puede entregarse por un error u omisión en tus datos o porque nadie lo recibió, te informaremos el valor adicional de un nuevo envío antes de despacharlo y solo se cobrará si lo aceptas; si no lo aceptas, podrás cancelar el pedido.",
+          "Si cancelas y el pedido ya fue despachado, una vez lo recibamos de vuelta y verifiquemos su estado, te reembolsaremos el valor de los productos por el medio de pago que prefieras, dentro de los quince (15) días calendario siguientes a su recepción. Solo podremos descontar el valor del envío que hayas pagado por el primer despacho y los costos de retorno efectivamente causados por la transportadora, informándote antes el detalle. Si no logramos comunicarnos contigo dentro de los treinta (30) días calendario siguientes a la devolución del pedido, lo trataremos como cancelado con esta misma regla.",
+          "Si el error en la dirección, en los datos de envío o en el número de contacto es nuestro, o si el pedido no se entrega por una causa imputable a la transportadora, asumiremos todos los costos y, a tu elección, haremos el nuevo envío o te devolveremos todo lo que pagaste, incluido el envío, sin descuento alguno.",
+          "Encuentras más detalles sobre cobertura, seguimiento, recepción y devoluciones en nuestra política de Envíos y devoluciones.",
         ],
       },
       {
@@ -117,7 +118,7 @@ export const legalPages: LegalPage[] = [
             bullets: [
               "El producto debe estar sin abrir, con su empaque original completamente sellado y sin señales de manipulación.",
               `El cliente deberá coordinar con ${brand} el envío del producto de regreso. Los costos de transporte de esta devolución voluntaria estarán a cargo del cliente.`,
-              `Una vez recibido el producto y verificado el cumplimiento de las condiciones anteriores, ${brand} reembolsará el valor pagado por el producto dentro de los quince (15) días calendario siguientes a su recepción, mediante el mismo medio de pago utilizado en la compra o por otro medio acordado con el cliente.`,
+              `Una vez recibido el producto y verificado el cumplimiento de las condiciones anteriores, ${brand} reembolsará el valor pagado por el producto dentro de los quince (15) días calendario siguientes a su recepción, por el medio de pago que prefiera el cliente; por defecto, el mismo utilizado en la compra o una transferencia a una cuenta a su nombre.`,
             ],
           },
           `Si el producto no cumple las condiciones establecidas para esta devolución voluntaria, ${brand} informará al cliente y coordinará la devolución del producto, sin que haya lugar al reembolso bajo esta política voluntaria.`,
@@ -136,7 +137,7 @@ export const legalPages: LegalPage[] = [
         heading: "Calidad y garantía",
         body: [
           "Respondemos por la calidad, idoneidad y seguridad de nuestro café durante su vida útil, es decir, hasta la fecha de vencimiento indicada en el empaque.",
-          "Si tu pedido llega con el empaque roto, húmedo o dañado, no corresponde a lo que pediste o el café presenta algún defecto, escríbenos con fotos del producto y del empaque. Te recomendamos hacerlo dentro de las 48 horas siguientes a la entrega para poder resolverlo más rápido. Revisaremos el caso y, si procede, te cambiaremos el producto por uno igual o te devolveremos el dinero.",
+          "Si tu pedido llega con el empaque roto, húmedo o dañado, no corresponde a lo que pediste o el café presenta algún defecto, escríbenos con fotos del producto y del empaque. Te recomendamos hacerlo dentro de las 48 horas siguientes a la entrega para poder resolverlo más rápido. Verificado el defecto y que no se deba a un almacenamiento inadecuado, podrás elegir entre el cambio por un producto igual o la devolución del dinero.",
           "La garantía no cubre el deterioro causado por un almacenamiento inadecuado. Para conservar mejor el café, guárdalo bien cerrado, en un lugar fresco y seco, lejos de la luz y de olores fuertes.",
         ],
       },
@@ -327,14 +328,113 @@ export const legalPages: LegalPage[] = [
   {
     slug: "envios",
     title: "Envíos y devoluciones",
-    provisional: true,
+    provisional: false,
+    updatedAt: "18 de diciembre de 2026",
+    intro: `Aquí te contamos cómo enviamos tus pedidos de ${siteConfig.name} y qué hacer si algo no sale como esperabas. Esta política desarrolla lo que dicen nuestros Términos y condiciones sobre envíos, retracto y garantía, y se aplica junto con ellos y con nuestra Política de privacidad. Si hubiera alguna diferencia, prevalecen los Términos y condiciones.`,
     sections: [
-      { heading: "Cobertura y tiempos de entrega", body: pending },
+      {
+        heading: "Cobertura",
+        body: [
+          "Enviamos a todos los municipios de Colombia. Por ahora no hacemos envíos al exterior.",
+          "Si tu dirección está en una zona a la que la transportadora no llega, por ejemplo algunas veredas o zonas rurales, te avisaremos al confirmar el pedido y acordaremos contigo otra opción, como recogerlo en la oficina de la transportadora más cercana.",
+        ],
+      },
       {
         heading: "Costos de envío",
-        body: `Envío a cualquier municipio de Colombia: ${formatCurrency(NATIONAL_SHIPPING_RATE)} por pedido. Las entregas en ${FREE_SHIPPING_CITIES} no tienen costo de envío.`,
+        body: [
+          `El envío a cualquier municipio de Colombia cuesta ${formatCurrency(NATIONAL_SHIPPING_RATE)} por pedido, sin importar cuántos productos lleve. Las entregas en ${FREE_SHIPPING_CITIES} no tienen costo de envío.`,
+          "El costo de envío se calcula según el municipio que elijas y aparece por separado en el resumen del pedido, antes de que lo confirmes. También va incluido en el mensaje de pedido que nos envías por WhatsApp.",
+        ],
       },
-      { heading: "Cambios y devoluciones", body: pending },
+      {
+        heading: "Preparación y tiempos de entrega",
+        body: [
+          "Antes de que pagues te informaremos por WhatsApp el tiempo estimado de entrega, que depende del municipio de destino y de la transportadora. Preparamos tu pedido cuando verificamos el pago.",
+          "Si algún producto no está disponible al confirmar tu pedido, te lo informaremos de inmediato y podrás cambiarlo por otra presentación o recibir la devolución de lo pagado.",
+          "Salvo que acordemos otro plazo contigo, entregaremos tu pedido a más tardar en 30 días calendario contados desde el día siguiente a la fecha en que nos enviaste tu pedido. Si no lo cumplimos, puedes cancelar la compra y te devolveremos todo lo que pagaste, incluido el envío, sin retenciones ni descuentos.",
+          "Si se presenta un retraso por causas ajenas a nosotros, como paros, cierres de vías o problemas de la transportadora, te avisaremos apenas lo sepamos para que decidas si prefieres esperar o cancelar el pedido con la devolución de tu dinero.",
+        ],
+      },
+      {
+        heading: "Seguimiento del pedido",
+        body: "Cuando despachemos tu pedido te enviaremos por WhatsApp el nombre de la transportadora y el número de guía para que puedas hacerle seguimiento.",
+      },
+      {
+        heading: "Recepción del pedido",
+        body: [
+          "Procura que haya una persona disponible para recibir el pedido en la dirección que nos indicaste.",
+          "Al recibirlo, revisa el estado del paquete antes de firmar. Si el empaque llega abierto, roto o mojado, déjalo anotado en la guía de la transportadora, toma fotos y escríbenos.",
+        ],
+      },
+      {
+        heading: "Dirección de entrega y datos de contacto",
+        body: [
+          "Es tu responsabilidad indicar una dirección de entrega completa, correcta y actualizada, y un número de contacto válido al que podamos localizarte.",
+          "Si el pedido no puede entregarse por un error u omisión en la dirección o en los datos que nos diste, o porque nadie lo recibió, te contactaremos para intentar coordinar una nueva entrega. Si quieres que hagamos un nuevo envío, te informaremos el valor adicional del transporte antes de despacharlo; solo se cobrará si lo aceptas. Si no lo aceptas, podrás cancelar el pedido.",
+          "Si cancelas y el pedido ya fue despachado, una vez lo recibamos de vuelta y verifiquemos su estado, te reembolsaremos el valor de los productos por el medio de pago que prefieras, dentro de los quince (15) días calendario siguientes a su recepción. Podremos descontar únicamente el valor del envío que hayas pagado por el primer despacho y los costos de retorno efectivamente causados por la transportadora, informándote antes el detalle. No aplicaremos otros descuentos, salvo que la ley disponga otra cosa.",
+          "Si no logramos comunicarnos contigo por WhatsApp, por teléfono ni por correo electrónico dentro de los treinta (30) días calendario siguientes a la devolución del pedido, lo trataremos como cancelado y aplicaremos la regla anterior. El reembolso quedará a tu disposición para cuando nos contactes.",
+          "Si el error en la dirección, en los datos de envío o en el número de contacto es nuestro, o si el pedido no se entrega por una causa imputable a la transportadora, asumiremos todos los costos y, a tu elección, haremos el nuevo envío o la devolución total de lo que pagaste, incluido el envío, sin descuento alguno para ti.",
+        ],
+      },
+      {
+        heading: "Pedido incorrecto, incompleto o dañado",
+        body: [
+          "Si recibes un producto distinto al que pediste, te falta algún producto o el café llega dañado, escríbenos con fotos del producto, del empaque y de la guía. Te recomendamos hacerlo dentro de las 48 horas siguientes a la entrega para poder resolverlo más rápido; esto no limita tu derecho a reclamar por garantía después.",
+          "Si confirmamos el problema, te enviaremos el producto correcto o el que falta, o te devolveremos el dinero, según prefieras. En estos casos no pagas ningún costo de envío, ni el de devolución ni el del nuevo despacho.",
+        ],
+      },
+      {
+        heading: "Garantía de calidad",
+        body: [
+          "Respondemos por la calidad, idoneidad y seguridad de nuestro café hasta la fecha de vencimiento indicada en el empaque. Si el café presenta algún defecto, escríbenos con fotos. Verificado el defecto y que no se deba a un almacenamiento inadecuado, podrás elegir entre el cambio por un producto igual o la devolución del dinero.",
+          "La garantía no cubre el deterioro causado por un almacenamiento inadecuado. Para conservar mejor el café, guárdalo bien cerrado, en un lugar fresco y seco, lejos de la luz y de olores fuertes. Encuentras el detalle en la sección Calidad y garantía de los Términos y condiciones.",
+        ],
+      },
+      {
+        heading: "Retracto y devoluciones voluntarias",
+        body: [
+          `Como el café es un alimento perecedero y de consumo, consideramos que está dentro de las excepciones al derecho de retracto del artículo 47 de la Ley 1480 de 2011. La explicación completa está en la sección Retracto y devoluciones voluntarias de los Términos y condiciones. Esto no afecta tus derechos por garantía, productos defectuosos o pedidos incorrectos.`,
+          `Aun así, ${siteConfig.name} te ofrece voluntariamente devolver un producto dentro de los cinco (5) días hábiles siguientes a la entrega, sin tener que explicar el motivo, si cumples estas condiciones:`,
+          {
+            bullets: [
+              "El producto está sin abrir, con su empaque original completamente sellado y sin señales de manipulación.",
+              "Coordinas con nosotros el envío de regreso. El costo de transporte de esta devolución voluntaria corre por tu cuenta.",
+              "Una vez recibamos el producto y verifiquemos que cumple las condiciones, te reembolsaremos el valor pagado por el producto dentro de los quince (15) días calendario siguientes, por el medio de pago que prefieras; por defecto, el mismo que usaste o una transferencia a una cuenta a tu nombre.",
+            ],
+          },
+          "Si el producto no cumple estas condiciones, te lo informaremos y coordinaremos su devolución, sin reembolso bajo esta política voluntaria.",
+        ],
+      },
+      {
+        heading: "Cómo solicitar un cambio o una devolución",
+        body: [
+          `Escríbenos por ${contactLine}, e incluye:`,
+          {
+            bullets: [
+              "Tu nombre completo y el celular con el que hiciste el pedido.",
+              "La fecha del pedido y el producto que quieres cambiar o devolver.",
+              "El motivo, si se trata de un producto incorrecto, incompleto, dañado o defectuoso.",
+              "Fotos del producto, del empaque y de la guía, cuando aplique.",
+            ],
+          },
+          "Te responderemos en un plazo máximo de 15 días hábiles y te indicaremos cómo y a dónde enviar el producto, si hace falta. No envíes productos de regreso sin coordinarlo antes con nosotros.",
+        ],
+      },
+      {
+        heading: "Reembolsos",
+        body: [
+          "Hacemos los reembolsos por el medio de pago que prefieras; por defecto, el mismo que usaste en la compra o una transferencia a una cuenta a tu nombre. Para los reembolsos por transferencia te pediremos los datos de la cuenta por un canal directo y nunca te pediremos claves ni códigos de seguridad.",
+          "Si pagaste con tarjeta de crédito, débito u otro medio de pago electrónico, también puedes solicitar la reversión del pago en los casos y plazos que explica la sección Reversión del pago de los Términos y condiciones.",
+        ],
+      },
+      {
+        heading: "Tus datos en los envíos",
+        body: "Para entregar tu pedido compartimos con la transportadora tu nombre, tu celular y la dirección de entrega. La transportadora actúa como encargada del tratamiento y solo puede usar esos datos para llevar tu pedido, como lo explica nuestra Política de privacidad.",
+      },
+      {
+        heading: "Contacto",
+        body: `Para cualquier duda sobre tu envío o una devolución, escríbenos por ${contactLine}.`,
+      },
     ],
   },
 ];

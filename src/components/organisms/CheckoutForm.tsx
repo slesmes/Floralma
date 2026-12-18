@@ -2,7 +2,7 @@
 
 import { zodResolver } from "@hookform/resolvers/zod";
 import { AnimatePresence, motion } from "motion/react";
-import { CircleAlert, Info, LoaderCircle, Lock } from "lucide-react";
+import { ChevronDown, CircleAlert, Info, LoaderCircle, Lock } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
@@ -16,12 +16,13 @@ import { EmptyCart } from "@/components/molecules/EmptyCart";
 import { FormField } from "@/components/molecules/FormField";
 import { siteConfig } from "@/config/site";
 import { COLOMBIA_DEPARTMENTS, getMunicipalities } from "@/data/colombia";
+import { DEFAULT_PHONE_COUNTRY, PHONE_COUNTRIES, formatDialCode, getPhoneCountry } from "@/data/countries";
 import { getLegalPage } from "@/data/legal";
 import { useCart } from "@/hooks/useCart";
 import { getPaymentGateway, type CheckoutResult } from "@/lib/payments";
 import { getShippingCost } from "@/lib/shipping";
-import { formatCurrency } from "@/lib/utils";
-import { checkoutSchema, type CheckoutValues } from "@/lib/validation";
+import { cn, formatCurrency } from "@/lib/utils";
+import { checkoutSchema, onlyDigits, sanitizeAddress, type CheckoutValues } from "@/lib/validation";
 import { buildWhatsAppUrl } from "@/lib/whatsapp";
 import type { ResolvedCartLine } from "@/types/cart";
 
@@ -54,6 +55,12 @@ function buildAcceptanceLine(acceptedAt: Date) {
   return `Aceptó términos y condiciones y política de privacidad: sí — ${formatColombiaDateTime(acceptedAt)} (hora Colombia)${versions ? ` · Versiones: ${versions}` : ""}`;
 }
 
+/** Número completo con indicativo: "+57 3001234567". */
+function formatPhone(countryCode: string, number: string) {
+  const country = getPhoneCountry(countryCode);
+  return country ? `${formatDialCode(country.dial)} ${number}` : number;
+}
+
 function buildOrderMessage(values: CheckoutValues, lines: ResolvedCartLine[], subtotal: number, shipping: number) {
   const items = lines
     .map((l) => `• ${l.quantity} × ${l.name} (${l.subtitle})${l.lineTotal !== null ? ` — ${formatCurrency(l.lineTotal)}` : ""}`)
@@ -69,7 +76,7 @@ function buildOrderMessage(values: CheckoutValues, lines: ResolvedCartLine[], su
     "",
     `Nombre: ${values.fullName}`,
     `Correo: ${values.email}`,
-    `Teléfono: ${values.phone}`,
+    `Teléfono: ${formatPhone(values.phoneCountry, values.phone)}`,
     `Entrega: ${values.address}, ${values.city}, ${values.department}`,
     values.notes ? `Notas: ${values.notes}` : null,
     "",
@@ -94,8 +101,13 @@ export function CheckoutForm() {
   } = useForm<CheckoutValues>({
     resolver: zodResolver(checkoutSchema),
     mode: "onTouched",
-    defaultValues: { department: "", city: "" },
+    defaultValues: { department: "", city: "", phoneCountry: DEFAULT_PHONE_COUNTRY },
   });
+
+  const phoneField = register("phone");
+  const addressField = register("address");
+  const phoneCountry = useWatch({ control, name: "phoneCountry" });
+  const selectedCountry = getPhoneCountry(phoneCountry);
 
   const department = useWatch({ control, name: "department" });
   const city = useWatch({ control, name: "city" });
@@ -155,7 +167,51 @@ export function CheckoutForm() {
             {(p) => <Input id={p.id} type="email" autoComplete="email" inputMode="email" aria-describedby={p.describedBy} invalid={p.invalid} {...register("email")} />}
           </FormField>
           <FormField id="phone" label="Celular" error={errors.phone?.message}>
-            {(p) => <Input id={p.id} type="tel" autoComplete="tel" inputMode="tel" aria-describedby={p.describedBy} invalid={p.invalid} {...register("phone")} />}
+            {(p) => (
+              <div className="flex gap-2">
+                {/* El select nativo va invisible encima del recuadro: en pantalla solo se ve el indicativo. */}
+                <div
+                  className={cn(
+                    "relative flex h-13 shrink-0 items-center gap-1.5 rounded-2xl border bg-white/70 pl-3.5 pr-8 text-[0.98rem] text-cafe transition-[border-color,box-shadow] duration-300 focus-within:bg-white focus-within:ring-4",
+                    errors.phoneCountry
+                      ? "border-naranja-hondo focus-within:ring-naranja/20"
+                      : "border-cafe/15 hover:border-cafe/30 focus-within:border-tinta focus-within:ring-tinta/15",
+                  )}
+                >
+                  <span className="text-xs font-semibold tracking-wide text-cafe-suave">{selectedCountry?.code}</span>
+                  <span>{selectedCountry ? formatDialCode(selectedCountry.dial) : "+"}</span>
+                  <ChevronDown aria-hidden className="pointer-events-none absolute right-3 h-4 w-4 text-cafe-suave" strokeWidth={1.8} />
+                  <select
+                    aria-label="Indicativo del país"
+                    autoComplete="tel-country-code"
+                    className="absolute inset-0 h-full w-full cursor-pointer opacity-0"
+                    {...register("phoneCountry")}
+                  >
+                    {PHONE_COUNTRIES.map((c) => (
+                      <option key={c.code} value={c.code}>
+                        {c.name} ({formatDialCode(c.dial)})
+                      </option>
+                    ))}
+                  </select>
+                </div>
+                <Input
+                  id={p.id}
+                  type="tel"
+                  autoComplete="tel-national"
+                  inputMode="numeric"
+                  maxLength={15}
+                  placeholder={phoneCountry === "CO" ? "3001234567" : undefined}
+                  aria-describedby={p.describedBy}
+                  invalid={p.invalid}
+                  className="min-w-0"
+                  {...phoneField}
+                  onChange={(e) => {
+                    e.target.value = onlyDigits(e.target.value);
+                    return phoneField.onChange(e);
+                  }}
+                />
+              </div>
+            )}
           </FormField>
         </fieldset>
 
@@ -208,8 +264,26 @@ export function CheckoutForm() {
               </Select>
             )}
           </FormField>
-          <FormField id="address" label="Dirección" error={errors.address?.message} className="sm:col-span-2" hint="Incluye barrio, apartamento o indicaciones si aplica.">
-            {(p) => <Input id={p.id} autoComplete="street-address" aria-describedby={p.describedBy} invalid={p.invalid} {...register("address")} />}
+          <FormField
+            id="address"
+            label="Dirección"
+            error={errors.address?.message}
+            className="sm:col-span-2"
+            hint="Incluye barrio, apartamento o indicaciones si aplica. Puedes usar letras, números y los signos . , ; # -"
+          >
+            {(p) => (
+              <Input
+                id={p.id}
+                autoComplete="street-address"
+                aria-describedby={p.describedBy}
+                invalid={p.invalid}
+                {...addressField}
+                onChange={(e) => {
+                  e.target.value = sanitizeAddress(e.target.value);
+                  return addressField.onChange(e);
+                }}
+              />
+            )}
           </FormField>
           <FormField id="notes" label="Notas del pedido" optional error={errors.notes?.message} className="sm:col-span-2">
             {(p) => <Textarea id={p.id} rows={3} aria-describedby={p.describedBy} invalid={p.invalid} {...register("notes")} />}
@@ -252,7 +326,7 @@ export function CheckoutForm() {
             />
             <span>
               Acepto el tratamiento de mis datos según la{" "}
-              <Link href="/legal/privacidad" className="font-medium text-cafe underline underline-offset-4">
+              <Link href="/legal/privacidad" target="_blank" className="font-medium text-cafe underline underline-offset-4">
                 política de privacidad
               </Link>
               .
