@@ -11,6 +11,8 @@ export interface CustomerDetails {
 }
 
 export interface CheckoutOrder {
+  /** Referencia del pedido (`FL-aaaammdd-XXXX`); úsala como referencia de pago en la pasarela. */
+  reference: string;
   customer: CustomerDetails;
   lines: ResolvedCartLine[];
   subtotal: number;
