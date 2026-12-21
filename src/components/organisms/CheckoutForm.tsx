@@ -20,29 +20,17 @@ import { DEFAULT_PHONE_COUNTRY, PHONE_COUNTRIES, formatDialCode, getPhoneCountry
 import { getLegalPage } from "@/data/legal";
 import { useCart } from "@/hooks/useCart";
 import { getPaymentGateway, type CheckoutResult } from "@/lib/payments";
+import { OrderConfirmation } from "@/components/organisms/OrderConfirmation";
+import { formatColombiaDateTime, generateOrderCode } from "@/lib/order";
 import { getShippingCost } from "@/lib/shipping";
 import { cn, formatCurrency } from "@/lib/utils";
 import { checkoutSchema, onlyDigits, sanitizeAddress, type CheckoutValues } from "@/lib/validation";
 import { buildWhatsAppUrl } from "@/lib/whatsapp";
+import { useOrderStore, type SentOrder } from "@/store/order-store";
 import type { ResolvedCartLine } from "@/types/cart";
 
-/** Fecha y hora de Colombia en formato dd/mm/aaaa hh:mm (24 h). */
-function formatColombiaDateTime(date: Date) {
-  const parts = Object.fromEntries(
-    new Intl.DateTimeFormat("es-CO", {
-      timeZone: "America/Bogota",
-      day: "2-digit",
-      month: "2-digit",
-      year: "numeric",
-      hour: "2-digit",
-      minute: "2-digit",
-      hourCycle: "h23",
-    })
-      .formatToParts(date)
-      .map((p) => [p.type, p.value]),
-  );
-  return `${parts.day}/${parts.month}/${parts.year} ${parts.hour}:${parts.minute}`;
-}
+/** Pedido validado y listo para enviarse por WhatsApp. */
+type OrderDraft = Omit<SentOrder, "sentAt">;
 
 /**
  * Constancia de aceptación que viaja en el mensaje del pedido: es la prueba de
@@ -61,12 +49,13 @@ function formatPhone(countryCode: string, number: string) {
   return country ? `${formatDialCode(country.dial)} ${number}` : number;
 }
 
-function buildOrderMessage(values: CheckoutValues, lines: ResolvedCartLine[], subtotal: number, shipping: number) {
+function buildOrderMessage(code: string, values: CheckoutValues, lines: ResolvedCartLine[], subtotal: number, shipping: number) {
   const items = lines
     .map((l) => `• ${l.quantity} × ${l.name} (${l.subtitle})${l.lineTotal !== null ? ` — ${formatCurrency(l.lineTotal)}` : ""}`)
     .join("\n");
   return [
     "¡Hola Floralma! Quiero hacer este pedido:",
+    `Código de pedido: ${code}`,
     "",
     items,
     "",
@@ -88,9 +77,12 @@ function buildOrderMessage(values: CheckoutValues, lines: ResolvedCartLine[], su
 }
 
 export function CheckoutForm() {
-  const { lines, totals, hydrated } = useCart();
+  const { lines, totals, hydrated, clear } = useCart();
+  const lastOrder = useOrderStore((s) => s.lastOrder);
+  const markSent = useOrderStore((s) => s.markSent);
   const [result, setResult] = useState<CheckoutResult | null>(null);
-  const [orderMessage, setOrderMessage] = useState("");
+  const [draft, setDraft] = useState<OrderDraft | null>(null);
+  const [justSent, setJustSent] = useState(false);
 
   const {
     register,
@@ -117,6 +109,7 @@ export function CheckoutForm() {
 
   const onSubmit = async (values: CheckoutValues) => {
     setResult(null);
+    setDraft(null);
     try {
       const gateway = getPaymentGateway();
       const shippingCost = getShippingCost(values.department, values.city);
@@ -124,15 +117,24 @@ export function CheckoutForm() {
         setResult({ status: "error", message: "No pudimos calcular el envío. Revisa el departamento y el municipio." });
         return;
       }
+      const code = generateOrderCode();
+      const orderTotal = totals.subtotal + shippingCost;
       const res = await gateway.createCheckout({
+        reference: code,
         customer: values,
         lines,
         subtotal: totals.subtotal,
         shipping: shippingCost,
-        total: totals.subtotal + shippingCost,
+        total: orderTotal,
         currency: "COP",
       });
-      setOrderMessage(buildOrderMessage(values, lines, totals.subtotal, shippingCost));
+      setDraft({
+        code,
+        total: orderTotal,
+        itemCount: totals.itemCount,
+        customerName: values.fullName,
+        message: buildOrderMessage(code, values, lines, totals.subtotal, shippingCost),
+      });
       if (res.status === "redirect") {
         window.location.assign(res.url);
         return;
@@ -141,6 +143,21 @@ export function CheckoutForm() {
     } catch {
       setResult({ status: "error", message: "No pudimos procesar tu pedido. Inténtalo de nuevo en unos minutos." });
     }
+  };
+
+  /**
+   * Cierra el pedido al abrir WhatsApp: lo guarda como enviado y vacía la bolsa,
+   * así volver a /checkout muestra la confirmación en lugar de un reenvío.
+   */
+  const sendOrder = () => {
+    if (!draft) return;
+    const order: SentOrder = { ...draft, sentAt: new Date().toISOString() };
+    // Se difiere para que el enlace abra WhatsApp antes de que el formulario se desmonte.
+    window.setTimeout(() => {
+      markSent(order);
+      setJustSent(true);
+      clear();
+    }, 0);
   };
 
   if (!hydrated) {
@@ -152,12 +169,39 @@ export function CheckoutForm() {
   }
 
   if (lines.length === 0) {
-    return <EmptyCart className="min-h-[50vh] rounded-[2rem] border border-dashed border-cafe/20" />;
+    return lastOrder ? (
+      <OrderConfirmation order={lastOrder} justSent={justSent} />
+    ) : (
+      <EmptyCart className="min-h-[50vh] rounded-[2rem] border border-dashed border-cafe/20" />
+    );
   }
 
   return (
     <div className="grid gap-12 lg:grid-cols-12">
-      <form onSubmit={handleSubmit(onSubmit)} noValidate className="flex flex-col gap-10 lg:col-span-7" aria-describedby="checkout-note">
+      <form
+        onSubmit={handleSubmit(onSubmit)}
+        // Cualquier cambio invalida el pedido preparado: el mensaje de WhatsApp debe reflejar lo que se ve.
+        onChange={() => {
+          if (draft || result) {
+            setDraft(null);
+            setResult(null);
+          }
+        }}
+        noValidate
+        className="flex flex-col gap-10 lg:col-span-7"
+        aria-describedby="checkout-note"
+      >
+        {lastOrder ? (
+          <p role="note" className="flex items-start gap-2.5 rounded-2xl border border-cafe/10 bg-papel p-4 text-sm text-cafe-suave">
+            <Info className="mt-0.5 h-4 w-4 shrink-0 text-cafe" aria-hidden />
+            <span>
+              Ya enviaste el pedido <strong className="font-semibold text-cafe">{lastOrder.code}</strong> el{" "}
+              {formatColombiaDateTime(new Date(lastOrder.sentAt))}. Si quieres cambiarlo, escríbenos en ese mismo chat;
+              este formulario crea un pedido nuevo.
+            </span>
+          </p>
+        ) : null}
+
         <fieldset className="grid gap-5 sm:grid-cols-2">
           <legend className="mb-5 font-display text-2xl">Datos de contacto</legend>
           <FormField id="fullName" label="Nombre completo" error={errors.fullName?.message} className="sm:col-span-2">
@@ -376,17 +420,23 @@ export function CheckoutForm() {
                 {result.status === "error" ? "Algo salió mal" : "Tu pedido aún no se ha enviado"}
               </p>
               <p className={result.status === "error" ? "mt-1" : "mt-2 text-sm text-crema/80"}>{"message" in result ? result.message : null}</p>
-              {result.status === "not_configured" ? (
-                <ButtonAnchor
-                  href={buildWhatsAppUrl(orderMessage)}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  variant="cream"
-                  className="mt-5"
-                  iconLeft={<SocialIcon id="whatsapp" className="relative h-4 w-4" />}
-                >
-                  Enviar pedido por WhatsApp
-                </ButtonAnchor>
+              {result.status === "not_configured" && draft ? (
+                <>
+                  <p className="mt-4 text-sm text-crema/80">
+                    Código de pedido: <strong className="font-semibold tracking-wide text-crema">{draft.code}</strong>
+                  </p>
+                  <ButtonAnchor
+                    href={buildWhatsAppUrl(draft.message)}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    onClick={sendOrder}
+                    variant="cream"
+                    className="mt-5"
+                    iconLeft={<SocialIcon id="whatsapp" className="relative h-4 w-4" />}
+                  >
+                    Enviar pedido por WhatsApp
+                  </ButtonAnchor>
+                </>
               ) : null}
             </motion.div>
           ) : null}
