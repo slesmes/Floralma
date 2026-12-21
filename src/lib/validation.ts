@@ -2,6 +2,10 @@ import { z } from "zod";
 import { getDepartment, isValidLocation } from "@/data/colombia";
 import { getPhoneCountry } from "@/data/countries";
 
+// La CSP (public/_headers) no permite eval: se evita que Zod pruebe `new Function`,
+// que la CSP reportaría como violación aunque Zod la atrape y siga sin ella.
+z.config({ jitless: true });
+
 /** Caracteres permitidos en la dirección: letras, números, espacios y . , ; # - */
 export const ADDRESS_ALLOWED = /^[\p{L}\p{N} .,;#-]+$/u;
 /** Quita de un texto lo que no se permite en la dirección. */
