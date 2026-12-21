@@ -95,14 +95,14 @@ export const products: Product[] = [
       {
         src: "/images/cerezas-cafe.jpg",
         alt: "Manos sosteniendo cerezas de café rojas recién cosechadas",
-        width: 640,
-        height: 640,
+        width: 1080,
+        height: 1080,
       },
       {
         src: "/images/taza-cafe.jpg",
         alt: "Taza de café junto a una bolsa Floralma sobre granos de café",
-        width: 359,
-        height: 640,
+        width: 736,
+        height: 1312,
       },
     ],
     grinds: ["grano", "molido"],

@@ -127,9 +127,6 @@
     padding-bottom: 0.08em;
     margin-bottom: -0.08em;
   }
-
-  .scrollbar-none { scrollbar-width: none; }
-  .scrollbar-none::-webkit-scrollbar { display: none; }
 }
 
 /* ──────────────────────────────────────────────────────────────

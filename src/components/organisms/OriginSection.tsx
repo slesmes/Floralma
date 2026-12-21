@@ -72,7 +72,7 @@ export function OriginSection() {
             <Eyebrow className="text-naranja-hondo">El origen</Eyebrow>
             <div data-origin-photo className="relative hidden aspect-[3/4] w-40 overflow-hidden rounded-full lg:block">
               <Image
-                src="/images/brote-cafe.jpg"
+                src="/images/brote-cafe.jpeg"
                 alt="Mano sosteniendo un brote de cafeto en la finca"
                 fill
                 sizes="160px"

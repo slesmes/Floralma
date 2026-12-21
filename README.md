@@ -6,7 +6,11 @@ Tienda de Café Floralma (Supía, Caldas). Next.js 16 (App Router) + TypeScript 
 npm install
 npm run dev     # http://localhost:3000
 npm run build   # exportación estática en out/
+npm run lint
 ```
+
+Para probar desde el celular con un túnel, `next dev` ya acepta `*.trycloudflare.com`; otros dominios se
+añaden con `ALLOWED_DEV_ORIGINS="tienda.midominio.com,*.ngrok-free.app" npm run dev`.
 
 ## Despliegue en Cloudflare (sitio estático)
 
@@ -35,29 +39,46 @@ src/
   components/
     atoms/              Button, Typography, Logo, Price, Badge, Divider, Container, Icon, Input, JsonLd
     molecules/          VariantSelector, QuantitySelector, ProductPrice, CartButton, NavigationItem,
-                        FormField, CartLineItem, CartSummary, AddToCartButton, Accordion, EmptyCart…
-    organisms/          Navbar, MobileMenu, HeroSection, ProductCard, ProductGrid, ProductDetails,
-                        CartDrawer, ShoppingCart, CheckoutForm, ContactForm, Footer, secciones de la home…
+                        FormField, CartLineItem, CartSummary, AddToCartButton, Accordion, EmptyCart,
+                        SectionHeading, PageLoading, DeveloperCredit
+    organisms/          Navbar, MobileMenu, Footer, PageHeader, ProductCard, ProductGrid, ProductDetails,
+                        CartDrawer, CartToast, ShoppingCart, CheckoutForm, ContactForm y las secciones
+                        de la home (Hero, Origin, Products, Experience, Story, Recognitions, Benefits,
+                        FinalCta)
     templates/          HomeTemplate, ProductListingTemplate, ProductDetailTemplate, CheckoutTemplate,
                         CartTemplate, ContentTemplate
     illustrations/      Flor del logo, rama botánica, sello de origen y empaque vectorial
     providers/          Lenis + GSAP, MotionConfig, rehidratación del carrito
   config/site.ts        Datos de marca, contacto, horarios, redes, flags de comercio
-  data/                 Catálogo (products.ts), contenido editorial (content.ts), legales (legal.ts)
-  hooks/                useCart, useProductSelection, useGsapContext, useDialogBehavior…
+  data/                 Catálogo (products.ts), contenido editorial (content.ts), legales (legal.ts),
+                        departamentos y municipios DANE (colombia.ts), países (countries.ts)
+  hooks/                useCart, useProductSelection, useGsapContext, useDialogBehavior, useScrolled…
   store/                Zustand: carrito persistido en localStorage + estado de UI
+  lib/                  Envíos (shipping), validación Zod (validation), mensajes de WhatsApp (whatsapp),
+                        datos estructurados JSON-LD (structured-data), GSAP y animaciones
   lib/payments/         Contrato PaymentGateway (sin pasarela conectada todavía)
+public/images/          Fotos del sitio; los reconocimientos van en reconocimientos/
 ```
 
-## Pendiente por parte del negocio
+## Dónde editar el contenido
 
 | Qué | Dónde |
 | --- | --- |
-| **Reconocimientos** (hoy con textos e imágenes de referencia) | `src/data/content.ts` → `recognitionsContent` (el primero es el destacado); fotos en `public/images/reconocimientos/`; luego `isPlaceholder: false` |
-| Tarifa de envío y municipios sin costo | `src/config/site.ts` → `commerce.shipping` (lista de municipios DANE en `src/data/colombia.ts`) |
-| Textos legales | `src/data/legal.ts` |
-| Dominio, correo, redes adicionales | `src/config/site.ts` |
+| Catálogo, precios, ficha técnica y fotos de cada café | `src/data/products.ts` |
+| Textos de la home (hero, origen, historia, experiencia, beneficios, CTA final) | `src/data/content.ts` |
+| Reconocimientos (el primero es el destacado) | `src/data/content.ts` → `recognitionsContent`; fotos en `public/images/reconocimientos/` |
+| Tarifa de envío y municipios sin costo | `src/config/site.ts` → `commerce.shipping` (municipios DANE en `src/data/colombia.ts`) |
+| Contacto, horarios y redes (`href: null` oculta una red) | `src/config/site.ts` |
+| Textos legales (términos, privacidad, envíos y devoluciones) | `src/data/legal.ts` |
+
+Al cambiar una foto, actualiza su `width` y `height` en el archivo de datos con las medidas reales: se usan
+para la proporción y para los metadatos Open Graph.
+
+## Pendiente
+
+| Qué | Dónde |
+| --- | --- |
 | Pasarela de pago (Wompi, Mercado Pago, PayU…) | Implementar `PaymentGateway` en `src/lib/payments/` |
-| Fotos en alta resolución | `public/images/` (las actuales vienen de Instagram, 640 px) |
+| Dominio definitivo y razón social (marcados con `TODO`) | `src/config/site.ts` → `url`, `legalName` |
 
 Mientras no haya pasarela, el checkout valida el formulario y ofrece enviar el pedido por WhatsApp; **no simula pagos**.

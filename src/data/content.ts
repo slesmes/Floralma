@@ -47,8 +47,8 @@ export const storyContent = {
   photo: {
     src: "/images/familia-floralma.jpg",
     alt: "La familia Floralma con sombreros aguadeños posando en el patio de secado de la finca, con sacos de café y montañas al fondo",
-    width: 640,
-    height: 640,
+    width: 1080,
+    height: 1080,
   },
 };
 
@@ -104,15 +104,6 @@ export const recognitionsContent: {
   ],
 };
 
-export const galleryImages = [
-  { src: "/images/flor-cafe.jpg", alt: "Flor blanca del cafeto entre hojas verdes", width: 640, height: 510, caption: "Flor del cafeto" },
-  { src: "/images/hojas-cafeto.jpg", alt: "Hojas de cafeto y cerezas verdes en la rama", width: 360, height: 640, caption: "Cafetal" },
-  { src: "/images/cafeto-floracion.jpg", alt: "Rama de cafeto con botones florales contra el cielo", width: 361, height: 640, caption: "Floración" },
-  { src: "/images/supia-caldas.jpg", alt: "Fachada amarilla de la iglesia de Supía, Caldas", width: 640, height: 480, caption: "Supía, Caldas" },
-  { src: "/images/brote-cafe.jpg", alt: "Mano sosteniendo un brote de café con montañas de fondo", width: 370, height: 493, caption: "Cuidado a mano" },
-  { src: "/images/tostion.jpg", alt: "Café recién tostado cayendo a la bandeja de enfriamiento de la tostadora", width: 361, height: 640, caption: "Tostión" },
-];
-
 export const experienceContent = {
   eyebrow: "Dos maneras de disfrutarlo",
   title: "Elige cómo llega a tu taza",
@@ -122,7 +113,7 @@ export const experienceContent = {
       title: "En grano",
       kicker: "Para quienes muelen en casa",
       body: "Recibe el grano entero tostado y muélelo justo antes de preparar, ajustando la molienda a tu método favorito.",
-      image: { src: "/images/tostion.jpg", alt: "Granos de café recién tostados en la bandeja de enfriamiento", width: 361, height: 640 },
+      image: { src: "/images/tostion.jpeg", alt: "Granos de café recién tostados en la bandeja de enfriamiento", width: 758, height: 1344 },
       steps: ["Elige tu tamaño de bolsa", "Muele al momento", "Prepara a tu gusto"],
     },
     {
@@ -130,7 +121,7 @@ export const experienceContent = {
       title: "Molido",
       kicker: "Listo para preparar",
       body: "Abre la bolsa y prepara. Por cada 100 ml de agua a 90 °C, 10 g de café molido; revuelve y deja en infusión de 10 a 15 minutos.",
-      image: { src: "/images/taza-cafe.jpg", alt: "Café sirviéndose en una taza blanca junto a una bolsa Floralma", width: 359, height: 640 },
+      image: { src: "/images/taza-cafe.jpg", alt: "Café sirviéndose en una taza blanca junto a una bolsa Floralma", width: 736, height: 1312 },
       steps: ["Elige tu tamaño de bolsa", "Abre y dosifica", "Disfruta tu taza"],
     },
   ],
