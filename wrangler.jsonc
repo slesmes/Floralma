@@ -8,5 +8,8 @@
     // `/cafes` sirve `cafes.html`; rutas inexistentes muestran `404.html`.
     "html_handling": "auto-trailing-slash",
     "not_found_handling": "404-page"
-  }
+  },
+  // Necesario para `npx wrangler preview`, el comando de despliegue de Cloudflare en las ramas
+  // que no son de producción (vistas previas de los PR). Vacío: hereda la configuración de arriba.
+  "previews": {}
 }

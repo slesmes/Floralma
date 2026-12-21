@@ -28,8 +28,12 @@ rewrites/redirects en `next.config` ni rutas dinámicas fuera de `generateStatic
 página legal nueva requiere volver a compilar). La pasarela de pago tendrá que funcionar desde el cliente
 (widget/checkout alojado) o con una Cloudflare Function aparte.
 
-`scripts/fix-export-segments.mjs` (corre solo como `postbuild`) corrige un bug de Next al compilar en
-Windows, que deja mal nombrados los archivos de prefetch (`__next.*.txt`). En Linux no hace nada.
+`scripts/fix-export-segments.mjs` (corre solo como `postbuild`) ajusta los archivos de prefetch (`__next.*.txt`):
+
+- Corrige un bug de Next al compilar en Windows, que los deja mal nombrados. En Linux no hace nada.
+- Genera en `out/_redirects` una reescritura por cada archivo con `$` en el nombre (rutas dinámicas como
+  `/cafes/[slug]`). Sin ella, Cloudflare responde 307 hacia la versión con `%24` en cada prefetch. Si
+  creas `public/_redirects`, tus reglas se conservan; el bloque generado se reemplaza en cada build.
 
 ## Estructura (Atomic Design)
 

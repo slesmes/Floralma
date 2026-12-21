@@ -1,25 +1,12 @@
 import type { Metadata, Viewport } from "next";
-import { DM_Sans, Playfair_Display } from "next/font/google";
 import { AppProviders } from "@/components/providers/AppProviders";
 import { CartDrawer } from "@/components/organisms/CartDrawer";
 import { CartToast } from "@/components/organisms/CartToast";
 import { Footer } from "@/components/organisms/Footer";
 import { Navbar } from "@/components/organisms/Navbar";
 import { siteConfig } from "@/config/site";
+import { fontVariables } from "./fonts";
 import "./globals.css";
-
-const playfair = Playfair_Display({
-  variable: "--font-playfair",
-  subsets: ["latin"],
-  style: ["normal", "italic"],
-  display: "swap",
-});
-
-const dmSans = DM_Sans({
-  variable: "--font-dm-sans",
-  subsets: ["latin"],
-  display: "swap",
-});
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
@@ -55,7 +42,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="es-CO" className={`${playfair.variable} ${dmSans.variable}`}>
+    <html lang="es-CO" className={fontVariables}>
       <body className="min-h-dvh">
         <a
           href="#contenido"
