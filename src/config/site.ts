@@ -27,6 +27,8 @@ export const siteConfig = {
     town: "Supía",
     region: "Caldas",
     country: "Colombia",
+    /** Punto exacto en Google Maps. Con `null` no se muestran ni el enlace ni el mapa. */
+    coordinates: { lat: 5.47602, lng: -75.67295 } as { lat: number; lng: number } | null,
   },
 
   contact: {

@@ -24,13 +24,13 @@ export const metadata: Metadata = {
     siteName: siteConfig.name,
     title: `${siteConfig.name} · ${siteConfig.claim}`,
     description: siteConfig.description,
-    images: [{ url: "/images/empaque-floralma.jpg", width: 640, height: 640, alt: "Empaque de Café Floralma" }],
+    images: [{ url: "/images/empaque-floralma.jpeg", width: 1280, height: 1280, alt: "Empaque de Café Floralma" }],
   },
   twitter: {
     card: "summary_large_image",
     title: `${siteConfig.name} · ${siteConfig.claim}`,
     description: siteConfig.description,
-    images: ["/images/empaque-floralma.jpg"],
+    images: ["/images/empaque-floralma.jpeg"],
   },
   robots: { index: true, follow: true },
 };

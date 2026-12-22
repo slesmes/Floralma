@@ -1,9 +1,11 @@
 import type { Metadata } from "next";
 import { Clock, Mail, MapPin, Phone } from "lucide-react";
 import { SocialIcon } from "@/components/atoms/Icon";
+import { MapEmbed } from "@/components/molecules/MapEmbed";
 import { ContactForm } from "@/components/organisms/ContactForm";
 import { ContentTemplate } from "@/components/templates/ContentTemplate";
 import { siteConfig } from "@/config/site";
+import { mapsEmbedUrl, mapsUrl } from "@/lib/maps";
 
 export const metadata: Metadata = {
   title: "Contacto",
@@ -14,6 +16,7 @@ export const metadata: Metadata = {
 export default function ContactPage() {
   const { contact, location, schedule } = siteConfig;
   const socials = siteConfig.social.filter((s) => s.href);
+  const place = `${location.farm}, ${location.vereda}, ${location.town}, ${location.region}, ${location.country}`;
 
   return (
     <ContentTemplate
@@ -39,9 +42,22 @@ export default function ContactPage() {
               <MapPin className="mt-1 h-5 w-5 shrink-0 text-naranja" aria-hidden />
               <span>
                 <span className="block text-xs font-semibold uppercase tracking-[0.2em] text-crema/60">Finca</span>
-                {location.farm}, {location.town}, {location.region}, {location.country}
+                {mapsUrl ? (
+                  <a
+                    href={mapsUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`${place} (abre Google Maps en una pestaña nueva)`}
+                    className="underline-offset-4 hover:underline"
+                  >
+                    {place}
+                  </a>
+                ) : (
+                  place
+                )}
               </span>
             </p>
+            {mapsEmbedUrl ? <MapEmbed src={mapsEmbedUrl} title={`Mapa: ${place}`} /> : null}
             <p className="flex gap-4">
               <Phone className="mt-1 h-5 w-5 shrink-0 text-naranja" aria-hidden />
               <span>

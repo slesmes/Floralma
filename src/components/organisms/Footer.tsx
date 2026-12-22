@@ -6,6 +6,7 @@ import { OriginSeal } from "@/components/illustrations/OriginSeal";
 import { DeveloperCredit } from "@/components/molecules/DeveloperCredit";
 import { siteConfig } from "@/config/site";
 import { legalLinks, navigation } from "@/data/content";
+import { mapsUrl } from "@/lib/maps";
 
 const shopLinks = [
   { label: "Café en grano", href: "/cafes/cafe-floralma-supia?molienda=grano" },
@@ -16,6 +17,13 @@ const shopLinks = [
 export function Footer() {
   const { contact, location, schedule } = siteConfig;
   const socials = siteConfig.social.filter((s) => s.href);
+  const place = (
+    <>
+      {location.farm}, {location.vereda}
+      <br />
+      {location.town}, {location.region}, {location.country}
+    </>
+  );
 
   return (
     <footer data-surface="tinta" className="relative overflow-hidden bg-tinta-noche text-crema">
@@ -85,11 +93,14 @@ export function Footer() {
             <h2 className="text-[0.7rem] font-semibold uppercase tracking-[0.24em] text-naranja-claro">Contacto</h2>
             <p className="flex gap-3 text-crema/80">
               <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-naranja" aria-hidden />
-              <span>
-                {location.farm}
-                <br />
-                {location.town}, {location.region}, {location.country}
-              </span>
+              {mapsUrl ? (
+                <a href={mapsUrl} target="_blank" rel="noopener noreferrer" className="transition-colors hover:text-crema">
+                  {place}
+                  <span className="sr-only"> (abre Google Maps en una pestaña nueva)</span>
+                </a>
+              ) : (
+                <span>{place}</span>
+              )}
             </p>
             <a href={`tel:${contact.phoneE164}`} className="flex gap-3 text-crema/80 transition-colors hover:text-crema">
               <Phone className="mt-0.5 h-4 w-4 shrink-0 text-naranja" aria-hidden />
