@@ -87,7 +87,7 @@ export const products: Product[] = [
       "Conserva el empaque en un recipiente hermético, protegido de la luz, en un lugar seco y fresco.",
     images: [
       {
-        src: "/images/empaque-floralma.jpg",
+        src: "/images/empaque-floralma.jpeg",
         alt: "Bolsa blanca de Café Floralma con etiqueta naranja sobre fondo naranja con ilustración botánica",
         width: 640,
         height: 640,
