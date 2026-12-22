@@ -45,7 +45,7 @@ export const legalPages: LegalPage[] = [
     slug: "terminos",
     title: "Términos y condiciones",
     provisional: false,
-    updatedAt: "18 de diciembre de 2026",
+    updatedAt: "22 de diciembre de 2026",
     intro: `Estos términos regulan el uso de este sitio web y la compra de los productos de ${siteConfig.name}. Te pedimos leerlos con atención antes de hacer tu pedido.`,
     sections: [
       {
@@ -157,7 +157,7 @@ export const legalPages: LegalPage[] = [
         heading: "Uso del sitio",
         body: [
           "Te comprometes a usar el sitio de forma lícita y a no afectar su funcionamiento. Procuramos que el sitio esté disponible y que la información esté actualizada, pero puede haber interrupciones por mantenimiento o causas ajenas a nosotros.",
-          "El sitio contiene enlaces a servicios de terceros, como WhatsApp e Instagram. Su uso se rige por los términos y políticas de cada uno de esos servicios.",
+          "El sitio contiene enlaces a servicios de terceros, como WhatsApp, Instagram y Google Maps, y en la página de Contacto puedes ver un mapa de Google Maps si eliges cargarlo. Su uso se rige por los términos y políticas de cada uno de esos servicios.",
         ],
       },
       {
@@ -178,7 +178,7 @@ export const legalPages: LegalPage[] = [
     slug: "privacidad",
     title: "Política de privacidad",
     provisional: false,
-    updatedAt: "18 de diciembre de 2026",
+    updatedAt: "22 de diciembre de 2026",
     intro: `En ${siteConfig.name} cuidamos la información que nos confías. Esta política explica qué datos personales recogemos, para qué los usamos y cómo puedes conocerlos, actualizarlos o pedir que los eliminemos, de acuerdo con la Ley 1581 de 2012 y el Decreto 1074 de 2015.`,
     sections: [
       {
@@ -200,6 +200,7 @@ export const legalPages: LegalPage[] = [
           "Al escribirnos desde el formulario de contacto: tu nombre, tu correo (si decides darlo) y el mensaje.",
           "Al comunicarte por WhatsApp, teléfono, correo o redes sociales: los datos y mensajes que nos compartas en esa conversación.",
           "Al navegar por el sitio: el carrito de compras se guarda solo en tu propio navegador para que no pierdas tus productos; no lo recibimos ni lo almacenamos nosotros. Cloudflare, el proveedor de alojamiento del sitio, puede registrar datos técnicos básicos, como la dirección IP y el tipo de navegador, por motivos de seguridad y funcionamiento.",
+          "Al ver el mapa de la página de Contacto: el mapa de Google Maps solo se carga si tocas «Ver mapa de Google». En ese momento tu navegador se conecta directamente con Google, que puede recibir datos técnicos, como tu dirección IP y el tipo de navegador, y usar sus propias cookies. Nosotros no recibimos esos datos ni le pedimos a tu dispositivo tu ubicación.",
         ],
       },
       {
@@ -248,6 +249,8 @@ export const legalPages: LegalPage[] = [
           "Antes de enviar el pedido debes marcar las casillas con las que aceptas los términos y condiciones y esta política. El mensaje de pedido que nos envías por WhatsApp incluye una línea con esa aceptación, la fecha, la hora y la versión de cada documento. Conservamos ese mensaje como prueba de tu autorización.",
           { subheading: "Al escribirnos desde el formulario de contacto" },
           "Debajo del botón de envío te informamos que abriremos WhatsApp con tu mensaje y que tus datos se tratan según esta política. Al enviar el mensaje nos das tu autorización, y conservamos la conversación como prueba.",
+          { subheading: "Al ver el mapa de Google" },
+          "Junto al botón «Ver mapa de Google» te informamos que tu navegador se conectará con Google. Al tocarlo autorizas esa conexión; si no lo tocas, el mapa no se carga y la página no envía ningún dato a Google. No guardamos tu elección: te la pediremos de nuevo cada vez que abras la página.",
           { subheading: "Para promociones" },
           "Solo te enviaremos información comercial si nos das tu autorización expresa para ello. Te la pediremos por separado y guardaremos la constancia.",
           { subheading: "Revocación" },
@@ -263,20 +266,23 @@ export const legalPages: LegalPage[] = [
               "Cloudflare, Inc.: aloja y entrega este sitio web. Puede procesar datos técnicos de tu visita, como la dirección IP y el tipo de navegador.",
               "Meta Platforms, Inc., a través de WhatsApp: es el canal por el que nos llegan los pedidos y los mensajes del formulario de contacto, y por el que te atendemos. Si nos escribes por Instagram, ese servicio también es de Meta.",
               `Google LLC, a través de Gmail: es el servicio de nuestro correo electrónico${contact.email ? ` (${contact.email})` : ""}, por el que podemos recibir y responder tus mensajes.`,
+              "Google LLC, a través de Google Maps: muestra el mapa de la página de Contacto, si eliges verlo, y abre nuestra ubicación cuando tocas el enlace de la dirección. Recibe los datos técnicos de esa conexión, no los datos de tus pedidos ni de tus mensajes.",
               "La empresa de transporte o mensajería que lleve tu pedido, a la que entregamos tu nombre, teléfono y dirección. Te diremos cuál es al confirmar el envío.",
               "La entidad financiera o la pasarela de pago que uses, cuando corresponda, para procesar y verificar el pago. Cuando habilitemos el pago en línea, identificaremos la pasarela en esta política.",
               "Autoridades públicas, cuando lo soliciten en ejercicio de sus funciones legales.",
             ],
           },
-          "Cloudflare, Meta, Google y la empresa de transporte actúan como encargados del tratamiento: solo procesan tus datos conforme a nuestras instrucciones y para las finalidades de esta política, bajo deberes de seguridad y confidencialidad. Sus propias políticas aplican únicamente respecto de su relación contigo cuando usas directamente sus servicios (por ejemplo, WhatsApp). Frente a ti, la responsable del tratamiento sigue siendo la titular de Floralma.",
+          "Cloudflare, Meta, Google (en cuanto a Gmail) y la empresa de transporte actúan como encargados del tratamiento: solo procesan tus datos conforme a nuestras instrucciones y para las finalidades de esta política, bajo deberes de seguridad y confidencialidad. Sus propias políticas aplican únicamente respecto de su relación contigo cuando usas directamente sus servicios (por ejemplo, WhatsApp). Frente a ti, la responsable del tratamiento sigue siendo la titular de Floralma.",
+          "En el caso de Google Maps, Google trata los datos técnicos de la conexión por su propia cuenta, según su política de privacidad, disponible en policies.google.com/privacy.",
           "Las entidades financieras y las autoridades reciben los datos en ejercicio de sus propias funciones y obligaciones legales.",
         ],
       },
       {
-        heading: "Transmisión internacional de datos a encargados",
+        heading: "Transmisión y transferencia internacional de datos",
         body: [
           "Cloudflare, Meta (WhatsApp e Instagram) y Google (Gmail) pueden procesar tus datos en servidores ubicados en Estados Unidos y en otros países fuera de Colombia. Lo hacen en calidad de encargados del tratamiento, solo para prestarnos el servicio y bajo obligaciones de seguridad y confidencialidad.",
-          "Si alguna vez necesitáramos transferir datos a un tercero que actúe como responsable en el exterior, te pediremos autorización previa, expresa e informada, salvo que la ley permita otra cosa.",
+          "Si eliges ver el mapa de la página de Contacto, los datos técnicos que Google recibe también pueden procesarse fuera de Colombia. En ese caso Google no actúa como nuestro encargado, sino según su propia política de privacidad. Por eso te pedimos autorización antes de cargarlo.",
+          "Si alguna vez necesitáramos transferir datos a otro tercero que actúe como responsable en el exterior, te pediremos autorización previa, expresa e informada, salvo que la ley permita otra cosa.",
         ],
       },
       {
@@ -313,7 +319,7 @@ export const legalPages: LegalPage[] = [
               "Reclamos, garantías y devoluciones: hasta que se resuelvan y, después, por el mismo plazo de los datos del pedido al que correspondan.",
               "Consultas sin compra, por el formulario de contacto o nuestros canales: hasta 12 meses después de la última comunicación.",
               "Datos para envío de promociones: hasta que revoques tu autorización.",
-              "Datos técnicos de navegación: no los guardamos nosotros; Cloudflare los conserva según sus propios plazos.",
+              "Datos técnicos de navegación: no los guardamos nosotros; Cloudflare y, si ves el mapa de la página de Contacto o abres su enlace, Google los conservan según sus propios plazos.",
             ],
           },
           "Cumplido el plazo que corresponda, eliminamos los datos o los anonimizamos para que no permitan identificarte.",
